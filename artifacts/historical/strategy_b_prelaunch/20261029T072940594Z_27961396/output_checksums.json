@@ -1,0 +1,22 @@
+[
+  {
+    "relative_path": "collection_status.json",
+    "bytes": 1278,
+    "sha256": "214920b071b223e007336d5654f52fb91442eb0a48d78e9c046847af97458bd1"
+  },
+  {
+    "relative_path": "commands.json",
+    "bytes": 2,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "relative_path": "local_hashes.json",
+    "bytes": 1982,
+    "sha256": "9a431f03f068f5a96d5c023cd5bb4f9db50becd2d530e8ee36876fc647b1aad3"
+  },
+  {
+    "relative_path": "local_split_inventory.json",
+    "bytes": 572,
+    "sha256": "fd75b94e65f0932a0a94bc8aac5a396f3c4b706539e024d465fa8899652ae952"
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "checkpoint_compatibility_signatures": [
+    [
+      "TextViSoBERT (Baseline / MeanPooledText)",
+      "none",
+      201
+    ],
+    [
+      "TextViSoBERT (Baseline / MeanPooledText)",
+      "none",
+      201
+    ],
+    [
+      "TextViSoBERT (Baseline / MeanPooledText)",
+      "none",
+      201
+    ]
+  ],
+  "created_utc": "2026-11-22T09:58:33.215182+00:00",
+  "seed_count": 3,
+  "seed_dirs": [
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7"
+  ],
+  "seeds": [
+    {
+      "checkpoint": {
+        "detected_architecture": "TextViSoBERT (Baseline / MeanPooledText)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "BCEWithLogitsLoss with original positive weighting; text-only CLS pooling; no class-balanced reweighting.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A0_Baseline_Clean.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A0_Baseline_Clean",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "cls",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 42,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": false,
+          "use_cb_reweighting": false,
+          "use_emoji_branch": false,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 7,
+        "head_keys_and_shapes": {
+          "classifier.bias": [
+            28
+          ],
+          "classifier.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42/best_checkpoint.pt",
+        "projection_layer_order": "none",
+        "sha256": "3e2237df52379634b6f93310919dbf14251eeafc5a1acd9a6305f02060b9ae22",
+        "size_bytes": 390417637,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 201,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6354631810945225
+      },
+      "seed_dir": "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42"
+    },
+    {
+      "checkpoint": {
+        "detected_architecture": "TextViSoBERT (Baseline / MeanPooledText)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "BCEWithLogitsLoss with original positive weighting; text-only CLS pooling; no class-balanced reweighting.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A0_Baseline_Clean.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A0_Baseline_Clean",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "cls",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 1,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": false,
+          "use_cb_reweighting": false,
+          "use_emoji_branch": false,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 12,
+        "head_keys_and_shapes": {
+          "classifier.bias": [
+            28
+          ],
+          "classifier.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1/best_checkpoint.pt",
+        "projection_layer_order": "none",
+        "sha256": "041174d90bf6bbd84452384618ff77f5d702fe832de5a148892d220e22f7e3df",
+        "size_bytes": 390417637,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 201,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6374316508070892
+      },
+      "seed_dir": "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1"
+    },
+    {
+      "checkpoint": {
+        "detected_architecture": "TextViSoBERT (Baseline / MeanPooledText)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "BCEWithLogitsLoss with original positive weighting; text-only CLS pooling; no class-balanced reweighting.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A0_Baseline_Clean.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A0_Baseline_Clean",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "cls",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 7,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": false,
+          "use_cb_reweighting": false,
+          "use_emoji_branch": false,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 11,
+        "head_keys_and_shapes": {
+          "classifier.bias": [
+            28
+          ],
+          "classifier.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7/best_checkpoint.pt",
+        "projection_layer_order": "none",
+        "sha256": "6dd466a700fe16a9f8cf0e8764ffbb7362a76664a0d8c9471114c25866fdf995",
+        "size_bytes": 390417637,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 201,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6417068968498506
+      },
+      "seed_dir": "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7"
+    }
+  ],
+  "test_macro_f1_0_5": 0.6241932691697061,
+  "test_macro_f1_opt": 0.6280266137156543,
+  "test_map": 0.6708463476032589
+}

@@ -1,0 +1,19 @@
+{
+  "bundle_dir": "artifacts/historical/c3_historical_ensemble_06329/ensemble",
+  "checkpoint": null,
+  "id_status": {
+    "test": {
+      "matches_canonical": null,
+      "present": false
+    },
+    "val": {
+      "matches_canonical": null,
+      "present": false
+    }
+  },
+  "status": "passed",
+  "test_target_match": true,
+  "thresholds_max_abs_diff_from_val_recompute": 0.0,
+  "thresholds_source": "artifacts/historical/c3_historical_ensemble_06329/ensemble/thresholds.json",
+  "val_target_match": true
+}

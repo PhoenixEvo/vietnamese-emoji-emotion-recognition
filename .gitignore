@@ -19,7 +19,9 @@ Thumbs.db
 Desktop.ini
 
 # Training outputs / checkpoints / logs
-artifacts/
+artifacts/*
+!artifacts/verified/
+!artifacts/historical/
 runs/
 wandb/
 tb/
@@ -27,7 +29,8 @@ tb/
 *.ckpt
 
 # Datasets (often large / licensed)
-data/
+data/*
+!data/emoji2vec.bin
 
 # Local secrets (HF token, W&B, etc.) — never commit
 .env

@@ -1,0 +1,32 @@
+{
+  "status": "OFFLINE_ONLY",
+  "finished_utc": "2026-10-29T07:26:31.5298758Z",
+  "offline_only": true,
+  "training_started": false,
+  "inference_started": false,
+  "kernel_submitted": false,
+  "accelerator_enabled": false,
+  "manuscript_unchanged": true,
+  "protected_before": [
+    {
+      "path": "C:\\Users\\Admin\\Documents\\FUTURE\\NLPR\\Project\\AMI2026\\main.tex",
+      "sha256": "3104894a48540b760e0fb1410ef234196ce1cc9db618c8e266bd29ff7593ab27"
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\FUTURE\\NLPR\\Project\\AMI2026\\references.bib",
+      "sha256": "db9417ff450bf454c01ab8d842968e42ed586b24bf8ac6c34a6b03110bb4a21c"
+    }
+  ],
+  "protected_after": [
+    {
+      "path": "C:\\Users\\Admin\\Documents\\FUTURE\\NLPR\\Project\\AMI2026\\main.tex",
+      "sha256": "3104894a48540b760e0fb1410ef234196ce1cc9db618c8e266bd29ff7593ab27"
+    },
+    {
+      "path": "C:\\Users\\Admin\\Documents\\FUTURE\\NLPR\\Project\\AMI2026\\references.bib",
+      "sha256": "db9417ff450bf454c01ab8d842968e42ed586b24bf8ac6c34a6b03110bb4a21c"
+    }
+  ],
+  "gpu_quota": "[VERIFY: owner must provide current quota and active session state]",
+  "dataset_file_listing": "First page only; check for a continuation token before treating as complete."
+}

@@ -1,0 +1,35 @@
+                precision    recall  f1-score   support
+
+     amusement       0.81      0.73      0.77       374
+    excitement       0.59      0.47      0.52        98
+           joy       0.72      0.52      0.61       204
+          love       0.73      0.77      0.75       143
+        desire       0.42      0.68      0.52        80
+      optimism       0.73      0.77      0.75       142
+        caring       0.68      0.67      0.67       150
+         pride       0.83      0.64      0.72        86
+    admiration       0.60      0.64      0.62       101
+     gratitude       0.85      0.86      0.85       108
+        relief       0.52      0.60      0.56        60
+      approval       0.61      0.73      0.67       115
+   realization       0.43      0.56      0.49        95
+      surprise       0.61      0.56      0.59        85
+     curiosity       0.66      0.77      0.71       100
+     confusion       0.49      0.45      0.47        84
+          fear       0.70      0.74      0.72        98
+   nervousness       0.57      0.52      0.55        96
+       remorse       0.65      0.84      0.73        87
+ embarrassment       0.79      0.89      0.84       107
+disappointment       0.45      0.55      0.49       197
+       sadness       0.75      0.73      0.74       345
+         grief       0.66      0.69      0.67        86
+       disgust       0.44      0.57      0.50       141
+         anger       0.57      0.73      0.64       189
+     annoyance       0.60      0.73      0.66       343
+   disapproval       0.36      0.72      0.48       112
+       neutral       0.46      0.37      0.41       116
+
+     micro avg       0.62      0.67      0.65      3942
+     macro avg       0.62      0.66      0.63      3942
+  weighted avg       0.64      0.67      0.65      3942
+   samples avg       0.64      0.69      0.64      3942

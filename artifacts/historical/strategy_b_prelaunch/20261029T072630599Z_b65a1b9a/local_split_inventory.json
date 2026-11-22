@@ -1,0 +1,20 @@
+[
+  {
+    "split": "train",
+    "rows": 16531,
+    "unique_ids": 16531,
+    "note": "Inventory only; local bytes have not been established as the authoritative Kaggle input version."
+  },
+  {
+    "split": "val",
+    "rows": 2066,
+    "unique_ids": 2066,
+    "note": "Inventory only; local bytes have not been established as the authoritative Kaggle input version."
+  },
+  {
+    "split": "test",
+    "rows": 2067,
+    "unique_ids": 2067,
+    "note": "Inventory only; local bytes have not been established as the authoritative Kaggle input version."
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "checkpoint_compatibility_signatures": [
+    [
+      "TextViSoBERT (Baseline / MeanPooledText)",
+      "none",
+      201
+    ],
+    [
+      "TextViSoBERT (Baseline / MeanPooledText)",
+      "none",
+      201
+    ],
+    [
+      "TextViSoBERT (Baseline / MeanPooledText)",
+      "none",
+      201
+    ]
+  ],
+  "created_utc": "2026-11-22T09:58:36.661733+00:00",
+  "seed_count": 3,
+  "seed_dirs": [
+    "artifacts/verified/4a_A1_text_cls_asl/seed_42",
+    "artifacts/verified/4a_A1_text_cls_asl/seed_1",
+    "artifacts/verified/4a_A1_text_cls_asl/seed_7"
+  ],
+  "seeds": [
+    {
+      "checkpoint": {
+        "detected_architecture": "TextViSoBERT (Baseline / MeanPooledText)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "A0 with Asymmetric Loss (gamma_neg=4, gamma_pos=0, clip=0.05); text-only CLS pooling.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A1_ASL.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A1_ASL",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "cls",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 42,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": true,
+          "use_cb_reweighting": false,
+          "use_emoji_branch": false,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 3,
+        "head_keys_and_shapes": {
+          "classifier.bias": [
+            28
+          ],
+          "classifier.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A1_text_cls_asl/seed_42/best_checkpoint.pt",
+        "projection_layer_order": "none",
+        "sha256": "6f0bc141a94c4fa5f79175285e42e19adfb51de3ca973a7594ef8bd3dfd284dc",
+        "size_bytes": 390417637,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 201,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6336515306483452
+      },
+      "seed_dir": "artifacts/verified/4a_A1_text_cls_asl/seed_42"
+    },
+    {
+      "checkpoint": {
+        "detected_architecture": "TextViSoBERT (Baseline / MeanPooledText)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "A0 with Asymmetric Loss (gamma_neg=4, gamma_pos=0, clip=0.05); text-only CLS pooling.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A1_ASL.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A1_ASL",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "cls",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 1,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": true,
+          "use_cb_reweighting": false,
+          "use_emoji_branch": false,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 3,
+        "head_keys_and_shapes": {
+          "classifier.bias": [
+            28
+          ],
+          "classifier.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A1_text_cls_asl/seed_1/best_checkpoint.pt",
+        "projection_layer_order": "none",
+        "sha256": "acc09dd8828cc42f8f0ac39511011f6a7bb5078aee3a72c9d2e712d1509c22d4",
+        "size_bytes": 390417637,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 201,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6350159558889599
+      },
+      "seed_dir": "artifacts/verified/4a_A1_text_cls_asl/seed_1"
+    },
+    {
+      "checkpoint": {
+        "detected_architecture": "TextViSoBERT (Baseline / MeanPooledText)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "A0 with Asymmetric Loss (gamma_neg=4, gamma_pos=0, clip=0.05); text-only CLS pooling.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A1_ASL.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A1_ASL",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "cls",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 7,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": true,
+          "use_cb_reweighting": false,
+          "use_emoji_branch": false,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 3,
+        "head_keys_and_shapes": {
+          "classifier.bias": [
+            28
+          ],
+          "classifier.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A1_text_cls_asl/seed_7/best_checkpoint.pt",
+        "projection_layer_order": "none",
+        "sha256": "1672149d3cd32e82236ff065546830ba52721db2ee2f4760583eb3604338d246",
+        "size_bytes": 390417637,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 201,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6331753162749243
+      },
+      "seed_dir": "artifacts/verified/4a_A1_text_cls_asl/seed_7"
+    }
+  ],
+  "test_macro_f1_0_5": 0.5994762851136949,
+  "test_macro_f1_opt": 0.6288021002662676,
+  "test_map": 0.6817637209029918
+}

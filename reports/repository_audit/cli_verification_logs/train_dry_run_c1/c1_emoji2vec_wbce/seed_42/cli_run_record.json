@@ -1,0 +1,35 @@
+{
+  "arguments": {
+    "config": "configs/canonical/c1_emoji2vec_wbce.yaml",
+    "data_dir": "data/vigoemotions",
+    "docs_dir": "docs",
+    "dry_run": true,
+    "emoji2vec_path": "data/emoji2vec.bin",
+    "output_dir": "reports/repository_audit/cli_verification_logs/train_dry_run_c1",
+    "overwrite": true,
+    "seed": 42,
+    "subcommand": "train"
+  },
+  "command": "train",
+  "git_commit": "d27ba338d794df7820bb392748d7bce741d11587",
+  "input_sha256": {
+    "configs/canonical/c1_emoji2vec_wbce.yaml": "65354c041adec09c53764b27d40085e4135805cdefd2c6558596ecc137370612",
+    "data/vigoemotions/test.csv": "fa329b6116514f296e7a19e41fe1c6a4ffc840ca2d67c8e66822ec29fd3c09f8",
+    "data/vigoemotions/train.csv": "d8c5302bfbfd42c83fc873aff104918fae62da0bad69768c0b46a23a680a218f",
+    "data/vigoemotions/val.csv": "7a2da63676e4ba2ca4a8c97d61f5d731181083c236591e74a345f124e6d65ff3"
+  },
+  "packages": {
+    "emoji": "2.15.0",
+    "gensim": "4.4.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.2",
+    "scikit-learn": "1.3.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.50.2"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "status": "dry_run_validated",
+  "timestamp_utc": "2026-11-22T09:59:58.542908+00:00"
+}

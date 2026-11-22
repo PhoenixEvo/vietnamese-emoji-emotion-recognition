@@ -1,0 +1,7 @@
+{
+  "config": "A3_EmoViS_CB",
+  "seed": 1,
+  "best_epoch": 3,
+  "val_macro_f1": 0.6377309680092279,
+  "test_macro_f1": 0.6187781939736823
+}

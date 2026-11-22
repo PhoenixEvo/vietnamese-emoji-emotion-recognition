@@ -1,0 +1,7 @@
+{
+  "config": "A0_Baseline_Clean",
+  "seed": 7,
+  "best_epoch": 11,
+  "val_macro_f1": 0.6417068968498506,
+  "test_macro_f1": 0.6137552590088828
+}

@@ -1,0 +1,33 @@
+{
+  "arguments": {
+    "bundle_dir": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42",
+    "data_dir": "data/vigoemotions",
+    "output_dir": "reports/repository_audit/cli_verification_logs/validate_artifacts_4a_A3_seed42",
+    "overwrite": true,
+    "subcommand": "validate-artifacts"
+  },
+  "command": "validate-artifacts",
+  "git_commit": "d27ba338d794df7820bb392748d7bce741d11587",
+  "input_sha256": {
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/best_checkpoint.pt": "b487fd98dd6f12c5cf82a6ac14332976c819012eac672d014bca585c42d29fa9",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/test_probs.npy": "25c690c0af532df8d58b071a9ebc42f68bd5774cd17247b58a9645dd33bc10b4",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/thresholds.json": "53d60b0f5d4a0053f24ebc00599bfbef5f6ddedb2a0280e713aa37b7711900c1",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/val_probs.npy": "e2af7d256b1683009a008e2e54bd23c43065432fab7f68855de5a76ba9ff33bf",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6"
+  },
+  "packages": {
+    "emoji": "2.15.0",
+    "gensim": "4.4.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.2",
+    "scikit-learn": "1.3.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.50.2"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "status": "passed",
+  "timestamp_utc": "2026-11-22T09:59:33.070458+00:00"
+}

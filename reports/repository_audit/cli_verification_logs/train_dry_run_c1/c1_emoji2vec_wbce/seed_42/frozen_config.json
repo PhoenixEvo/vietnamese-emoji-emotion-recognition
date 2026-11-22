@@ -1,0 +1,67 @@
+{
+  "config": {
+    "description": "Controlled Emoji2Vec dual-branch ablation (C1 / B-C1): same text & WBCE loss as C0 + Emoji2Vec branch",
+    "experiment_id": "c1_emoji2vec_wbce",
+    "lineage": "decisive_ablations_and_strategy_b",
+    "loss": {
+      "pos_weight_formula": "(N - n_pos) / max(n_pos, 1.0)",
+      "type": "weighted_bce",
+      "use_cb_reweighting": false,
+      "use_pos_weight": true
+    },
+    "model": {
+      "dropout": 0.2,
+      "emoji_dim": 300,
+      "max_length": 160,
+      "model_name": "uitnlp/visobert",
+      "num_labels": 28,
+      "pooling": "masked_mean",
+      "projection_order": "linear_gelu_layernorm",
+      "use_emoji_branch": true,
+      "use_fast_tokenizer": false
+    },
+    "preprocessing": {
+      "apply_clean_text": true,
+      "apply_pyvi": false,
+      "emoji_extraction": "char_emoji_data",
+      "emoji_package_version": "2.15.0",
+      "oov_policy": "include_zero_in_mean_no_gate",
+      "replace_emoji_with_text": true
+    },
+    "thresholds": {
+      "clip_max": 0.85,
+      "clip_min": 0.15,
+      "grid_start": 0.05,
+      "grid_step": 0.01,
+      "grid_stop_exclusive": 0.95,
+      "low_support_default": 0.5,
+      "min_validation_positives": 10,
+      "source_split": "validation"
+    },
+    "training": {
+      "batch_size": 32,
+      "checkpoint_selection_metric": "val_macro_f1_fixed_0_5",
+      "early_stopping_patience": 3,
+      "epochs": 12,
+      "eval_batch_size": 64,
+      "gradient_clip_norm": 1.0,
+      "learning_rate": 5e-05,
+      "precision": "fp32",
+      "seeds": [
+        42,
+        1,
+        7
+      ],
+      "warmup_epochs": 1.0,
+      "weight_decay": 0.01
+    }
+  },
+  "experiment_id": "c1_emoji2vec_wbce",
+  "input_sha256": {
+    "configs/canonical/c1_emoji2vec_wbce.yaml": "65354c041adec09c53764b27d40085e4135805cdefd2c6558596ecc137370612",
+    "data/vigoemotions/test.csv": "fa329b6116514f296e7a19e41fe1c6a4ffc840ca2d67c8e66822ec29fd3c09f8",
+    "data/vigoemotions/train.csv": "d8c5302bfbfd42c83fc873aff104918fae62da0bad69768c0b46a23a680a218f",
+    "data/vigoemotions/val.csv": "7a2da63676e4ba2ca4a8c97d61f5d731181083c236591e74a345f124e6d65ff3"
+  },
+  "seed": 42
+}

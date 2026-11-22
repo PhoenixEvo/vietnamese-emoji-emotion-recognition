@@ -1,0 +1,277 @@
+{
+  "checkpoint_compatibility_signatures": [
+    [
+      "CleanEmojiViSoBERT (4A)",
+      "linear_layernorm_gelu",
+      207
+    ],
+    [
+      "CleanEmojiViSoBERT (4A)",
+      "linear_layernorm_gelu",
+      207
+    ],
+    [
+      "CleanEmojiViSoBERT (4A)",
+      "linear_layernorm_gelu",
+      207
+    ]
+  ],
+  "created_utc": "2026-11-22T09:58:43.262221+00:00",
+  "seed_count": 3,
+  "seed_dirs": [
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_1",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_7"
+  ],
+  "seeds": [
+    {
+      "checkpoint": {
+        "detected_architecture": "CleanEmojiViSoBERT (4A)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "A2 with effective-number positive-class ASL reweighting (beta=0.999), without sampling.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A3_CB.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A3_EmoViS_CB",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "masked_mean",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 42,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": true,
+          "use_cb_reweighting": true,
+          "use_emoji_branch": true,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 3,
+        "head_keys_and_shapes": {
+          "emoji_projection.0.bias": [
+            768
+          ],
+          "emoji_projection.0.weight": [
+            768,
+            300
+          ],
+          "emoji_projection.1.bias": [
+            768
+          ],
+          "emoji_projection.1.weight": [
+            768
+          ],
+          "fusion.0.bias": [
+            768
+          ],
+          "fusion.0.weight": [
+            768,
+            1536
+          ],
+          "fusion.3.bias": [
+            28
+          ],
+          "fusion.3.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42/best_checkpoint.pt",
+        "projection_layer_order": "linear_layernorm_gelu",
+        "sha256": "b487fd98dd6f12c5cf82a6ac14332976c819012eac672d014bca585c42d29fa9",
+        "size_bytes": 396071945,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 207,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6368868003580405
+      },
+      "seed_dir": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_42"
+    },
+    {
+      "checkpoint": {
+        "detected_architecture": "CleanEmojiViSoBERT (4A)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "A2 with effective-number positive-class ASL reweighting (beta=0.999), without sampling.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A3_CB.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A3_EmoViS_CB",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "masked_mean",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 1,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": true,
+          "use_cb_reweighting": true,
+          "use_emoji_branch": true,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 3,
+        "head_keys_and_shapes": {
+          "emoji_projection.0.bias": [
+            768
+          ],
+          "emoji_projection.0.weight": [
+            768,
+            300
+          ],
+          "emoji_projection.1.bias": [
+            768
+          ],
+          "emoji_projection.1.weight": [
+            768
+          ],
+          "fusion.0.bias": [
+            768
+          ],
+          "fusion.0.weight": [
+            768,
+            1536
+          ],
+          "fusion.3.bias": [
+            28
+          ],
+          "fusion.3.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_1/best_checkpoint.pt",
+        "projection_layer_order": "linear_layernorm_gelu",
+        "sha256": "ef6dcde65d60252baf348e4125fe72151043df373f6a2465fec6d5dd5fe231b1",
+        "size_bytes": 396071945,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 207,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6377309680092279
+      },
+      "seed_dir": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_1"
+    },
+    {
+      "checkpoint": {
+        "detected_architecture": "CleanEmojiViSoBERT (4A)",
+        "embedded_config": {
+          "batch_size": 32,
+          "changes": "A2 with effective-number positive-class ASL reweighting (beta=0.999), without sampling.",
+          "clip": 0.05,
+          "dropout": 0.2,
+          "early_stopping_patience": 3,
+          "effective_number_beta": 0.999,
+          "filename": "EmoViS_A3_CB.ipynb",
+          "gamma_neg": 4,
+          "gamma_pos": 0,
+          "lr": 5e-05,
+          "max_epochs": 12,
+          "max_len": 160,
+          "model_name": "uitnlp/visobert",
+          "name": "A3_EmoViS_CB",
+          "num_labels": 28,
+          "optimizer": "AdamW",
+          "pooling": "masked_mean",
+          "scheduler": "linear_warmup_then_linear_decay",
+          "seed": 7,
+          "seeds": [
+            42,
+            1,
+            7
+          ],
+          "use_asl": true,
+          "use_cb_reweighting": true,
+          "use_emoji_branch": true,
+          "weight_decay": 0.01
+        },
+        "encoder_prefixes": [
+          "bert"
+        ],
+        "epoch": 3,
+        "head_keys_and_shapes": {
+          "emoji_projection.0.bias": [
+            768
+          ],
+          "emoji_projection.0.weight": [
+            768,
+            300
+          ],
+          "emoji_projection.1.bias": [
+            768
+          ],
+          "emoji_projection.1.weight": [
+            768
+          ],
+          "fusion.0.bias": [
+            768
+          ],
+          "fusion.0.weight": [
+            768,
+            1536
+          ],
+          "fusion.3.bias": [
+            28
+          ],
+          "fusion.3.weight": [
+            28,
+            768
+          ]
+        },
+        "path": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_7/best_checkpoint.pt",
+        "projection_layer_order": "linear_layernorm_gelu",
+        "sha256": "9335901428aa456856c25a1d2f55b57009c9d4f29eb0e0428e136336861753f6",
+        "size_bytes": 396071945,
+        "state_dict_key": "state_dict",
+        "state_dict_key_count": 207,
+        "top_keys": [
+          "state_dict",
+          "epoch",
+          "val_macro_f1",
+          "config"
+        ],
+        "val_macro_f1": 0.6324046473992748
+      },
+      "seed_dir": "artifacts/verified/4a_A3_emovis_mean_asl_cb/seed_7"
+    }
+  ],
+  "test_macro_f1_0_5": 0.6104658709054178,
+  "test_macro_f1_opt": 0.636836763908964,
+  "test_map": 0.6875074291616193
+}

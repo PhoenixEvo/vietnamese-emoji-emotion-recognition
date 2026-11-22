@@ -1,0 +1,7 @@
+{
+  "config": "A1_ASL",
+  "seed": 7,
+  "best_epoch": 3,
+  "val_macro_f1": 0.6331753162749243,
+  "test_macro_f1": 0.6147412898070534
+}

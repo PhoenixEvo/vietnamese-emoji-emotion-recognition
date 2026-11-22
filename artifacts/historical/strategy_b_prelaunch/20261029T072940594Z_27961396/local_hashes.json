@@ -1,0 +1,62 @@
+[
+  {
+    "relative_path": "data\\vigoemotions\\train.csv",
+    "bytes": 1765636,
+    "sha256": "d8c5302bfbfd42c83fc873aff104918fae62da0bad69768c0b46a23a680a218f"
+  },
+  {
+    "relative_path": "data\\vigoemotions\\val.csv",
+    "bytes": 221509,
+    "sha256": "7a2da63676e4ba2ca4a8c97d61f5d731181083c236591e74a345f124e6d65ff3"
+  },
+  {
+    "relative_path": "data\\vigoemotions\\test.csv",
+    "bytes": 229134,
+    "sha256": "fa329b6116514f296e7a19e41fe1c6a4ffc840ca2d67c8e66822ec29fd3c09f8"
+  },
+  {
+    "relative_path": "data\\emoji2vec.bin",
+    "bytes": 2004122,
+    "sha256": "ca13da2b9a5329ee346d75f49a821e56c990373f637086a7e70cbc96c2fda11c"
+  },
+  {
+    "relative_path": "docs\\label_dict.json",
+    "bytes": 634,
+    "sha256": "5015c6952d46df7fb1fafebedb9313bfff517e777fe3a80f2324a0f4bf0a371e"
+  },
+  {
+    "relative_path": "docs\\patterns.json",
+    "bytes": 361,
+    "sha256": "96927d513d77aefa9e926f83719bb04202d0d424171ca87fa1e7d16b7a2f8af2"
+  },
+  {
+    "relative_path": "docs\\teencode4.txt",
+    "bytes": 6621,
+    "sha256": "d03986db43059b4daca5e35e7c12d0de20ffbefc2f8402a993782d2e210da610"
+  },
+  {
+    "relative_path": "docs\\emojis.json",
+    "bytes": 10832,
+    "sha256": "fba28c41bf1ed9910b5ddce5475acf0dc7d3a9c32cc21ab7489cf0569df72cc2"
+  },
+  {
+    "relative_path": "scripts\\run_decisive_ablations.py",
+    "bytes": 56059,
+    "sha256": "02dc2726e7287eccbd5cc1cfe9f4c4133f4f8abc94067bc88bd4b69049b94f70"
+  },
+  {
+    "relative_path": "src\\c3_clean\\model.py",
+    "bytes": 6515,
+    "sha256": "1fd2c96d162dee29162e63f4f60cabd2c9b6ffad421f410636af7c877a4a6b5c"
+  },
+  {
+    "relative_path": "src\\c3_clean\\losses.py",
+    "bytes": 3831,
+    "sha256": "cbbb4545fcd72261c45fe9640551c20ea143f9af565f1a1cd2f077358b5cf91d"
+  },
+  {
+    "relative_path": "scripts\\collect_strategy_b_prelaunch.ps1",
+    "bytes": 7083,
+    "sha256": "a2bf4e7942706648363662b2b3ca475584643cfb6b62caf9b1a5a95352c6bcbb"
+  }
+]

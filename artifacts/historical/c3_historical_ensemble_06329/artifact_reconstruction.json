@@ -1,0 +1,34 @@
+{
+  "artifact_recomputed_fixed_0_5_macro_f1": 0.6308842100354878,
+  "artifact_recomputed_tuned_macro_f1": 0.6329413412542984,
+  "historical_displayed_tuned_macro_f1": 0.6329413412542984,
+  "historical_tuned_exact_match": true,
+  "seeds": {
+    "1": {
+      "bundle": "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB_ensemble_seed1",
+      "checkpoint_verification": {
+        "passed": false,
+        "reason": "checkpoint_absent"
+      },
+      "explicit_ids_present": false
+    },
+    "42": {
+      "bundle": "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB__seed42",
+      "checkpoint_verification": {
+        "passed": false,
+        "reason": "checkpoint_absent"
+      },
+      "explicit_ids_present": false
+    },
+    "7": {
+      "bundle": "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB_ensemble_seed7",
+      "checkpoint_verification": {
+        "passed": false,
+        "reason": "checkpoint_absent"
+      },
+      "explicit_ids_present": false
+    }
+  },
+  "status": "recomputed",
+  "threshold_source": "averaged_validation_probabilities"
+}

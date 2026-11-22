@@ -1,0 +1,43 @@
+{
+  "arguments": {
+    "data_dir": "data/vigoemotions",
+    "output_dir": "artifacts/verified/4a_A0_baseline_cls_wbce/ensemble",
+    "overwrite": true,
+    "seed_dirs": [
+      "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42",
+      "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1",
+      "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7"
+    ],
+    "subcommand": "build-ensemble"
+  },
+  "command": "build-ensemble",
+  "git_commit": "d27ba338d794df7820bb392748d7bce741d11587",
+  "input_sha256": {
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1/test_probs.npy": "645d092df96d3bf1faef196863a1216d17034efaa87348cf7ab1243cddcc9ec5",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1/val_probs.npy": "39cdeae625b227b9f99d327935ff6a007981a6796663e9d2bd5aa921b3c89ecd",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_1/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42/test_probs.npy": "f8b40cbf6f6ba2aa61737a3e6435b6e71f42f53054637e46c7efa39ce629e54e",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42/val_probs.npy": "7e96aa58b51a27eb55e45288f60186ce9ac94b845f59399aa47d6775dd355af9",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_42/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7/test_probs.npy": "d469846c24401cf90f4cdbc52359fa2ca243d902a30f0f4491a610fa36aa61e2",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7/val_probs.npy": "05317c222b40634f4eaefd87dc7b41223ff0aa3f865b46ea7b0e980099426870",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/seed_7/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6"
+  },
+  "packages": {
+    "emoji": "2.15.0",
+    "gensim": "4.4.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.2",
+    "scikit-learn": "1.3.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.50.2"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "status": "completed",
+  "timestamp_utc": "2026-11-22T09:58:33.335877+00:00"
+}

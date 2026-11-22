@@ -1,0 +1,34 @@
+{
+  "arguments": {
+    "baseline_dir": "artifacts/verified/4a_A0_baseline_cls_wbce/ensemble",
+    "data_dir": "data/vigoemotions",
+    "iterations": 10000,
+    "output_dir": "reports/repository_audit/cli_verification_logs/paired_stats_A0_vs_A3",
+    "overwrite": true,
+    "seed": 42,
+    "subcommand": "paired-stats",
+    "treatment_dir": "artifacts/verified/4a_A3_emovis_mean_asl_cb/ensemble"
+  },
+  "command": "paired-stats",
+  "git_commit": "d27ba338d794df7820bb392748d7bce741d11587",
+  "input_sha256": {
+    "artifacts/verified/4a_A0_baseline_cls_wbce/ensemble/test_probs.npy": "329df48d889bce3625817a3cd5de4dd2a627c594d464c69b4c84e830d4b2b738",
+    "artifacts/verified/4a_A0_baseline_cls_wbce/ensemble/thresholds.json": "a572f939d9633d0b8138bdeb5d37faf857e30de44757ab463a08c289da0c6533",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/ensemble/test_probs.npy": "a6c822861d201eecfadf358571b1166e1e19e204c03f7a3d4606795356cb7af5",
+    "artifacts/verified/4a_A3_emovis_mean_asl_cb/ensemble/thresholds.json": "42013fd514af7ad67f1531bbbbafbd89a15bbf51e13f830721caa696c55c87bb"
+  },
+  "packages": {
+    "emoji": "2.15.0",
+    "gensim": "4.4.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.2",
+    "scikit-learn": "1.3.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.50.2"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "status": "completed",
+  "timestamp_utc": "2026-11-22T09:59:50.205976+00:00"
+}

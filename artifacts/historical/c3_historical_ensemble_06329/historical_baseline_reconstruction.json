@@ -1,0 +1,8 @@
+{
+  "exact_match": true,
+  "historical_value": 0.6140661767682877,
+  "limitation": "Predictions and probabilities were not present; other metrics cannot be independently reconstructed.",
+  "method": "mean_of_28_exact_per_class_f1_values",
+  "recomputed_macro_f1": 0.6140661767682877,
+  "source": "/kaggle/input/datasets/nhatphatnguyen/c3-seed1/vietnamese-emoji-emotion-recognition/outputs/c1-visobert_reproduce/baseline_classification_report.csv"
+}

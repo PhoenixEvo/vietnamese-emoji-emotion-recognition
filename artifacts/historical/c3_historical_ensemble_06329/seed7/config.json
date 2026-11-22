@@ -1,0 +1,9 @@
+{
+  "checkpoint_architecture_verification": {
+    "passed": false,
+    "reason": "checkpoint_absent"
+  },
+  "ordered_id_evidence": "exact_rowwise_target_match_to_raw_csv;_ids_not_stored_in_legacy_bundle",
+  "recovery": "historical_probability_bundle",
+  "source_bundle": "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB_ensemble_seed7"
+}

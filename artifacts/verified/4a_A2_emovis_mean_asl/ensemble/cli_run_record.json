@@ -1,0 +1,43 @@
+{
+  "arguments": {
+    "data_dir": "data/vigoemotions",
+    "output_dir": "artifacts/verified/4a_A2_emovis_mean_asl/ensemble",
+    "overwrite": false,
+    "seed_dirs": [
+      "artifacts/verified/4a_A2_emovis_mean_asl/seed_42",
+      "artifacts/verified/4a_A2_emovis_mean_asl/seed_1",
+      "artifacts/verified/4a_A2_emovis_mean_asl/seed_7"
+    ],
+    "subcommand": "build-ensemble"
+  },
+  "command": "build-ensemble",
+  "git_commit": "d27ba338d794df7820bb392748d7bce741d11587",
+  "input_sha256": {
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_1/test_probs.npy": "d8bf8b5d37aacf947a0e494466bad1cb5e5c222636e098de16e1515ff6835935",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_1/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_1/val_probs.npy": "ce7169e037d00da5bd3eea166f44887c4382aa915c0c1fe8538335759d880390",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_1/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_42/test_probs.npy": "6b47f4e519a35fc0ab3900a4fa31916a43f3c818d1be640852f0666d0b978e1d",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_42/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_42/val_probs.npy": "9453737dbef46b3f6d420a64ed50f46dc4fa95d2bce2a3ade19cc206ae9f6277",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_42/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_7/test_probs.npy": "70bd0f55223e6540cc453b5bf29d4faec275cb0c235b8e21bd7e5a2f7549975b",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_7/test_targets.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_7/val_probs.npy": "9c5ea16acaee86be788ede13d5cd4dfb74dee7732bd8c182c92de8042cb22347",
+    "artifacts/verified/4a_A2_emovis_mean_asl/seed_7/val_targets.npy": "fd89793a0fb59621a7bfbbd3d4ead72185d93877605f2d84876cd0dbb00bc8f6"
+  },
+  "packages": {
+    "emoji": "2.15.0",
+    "gensim": "4.4.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyyaml": "6.0.2",
+    "scikit-learn": "1.3.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.50.2"
+  },
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "status": "completed",
+  "timestamp_utc": "2026-11-22T09:58:40.116976+00:00"
+}

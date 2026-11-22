@@ -1,0 +1,38 @@
+{
+  "cuda": "12.8",
+  "dataset_hashes": {
+    "test": {
+      "bytes": 226981,
+      "id_order_sha256": "e96818d9e3ab134d3c72d1e629c072a9ea0bbe4d86d932427141531df003479a",
+      "path": "/kaggle/input/datasets/nhatphatnguyen/c3-seed1/vietnamese-emoji-emotion-recognition/data/vigoemotions/test.csv",
+      "sha256": "0f5fab6cbb2d02545d074dbd01bb6e3f24b2007ea9f3192305a029b5e17f654a"
+    },
+    "train": {
+      "bytes": 1748331,
+      "id_order_sha256": "242e9ea4bcaffa93e3b3e23bd746b303b9ab39739cd754bd88ef8efd2bc56d95",
+      "path": "/kaggle/input/datasets/nhatphatnguyen/c3-seed1/vietnamese-emoji-emotion-recognition/data/vigoemotions/train.csv",
+      "sha256": "9abcb2b7d9fadd9da043a3af43e8ee569f7099d87d20daf39a69e7e1a76c5624"
+    },
+    "validation": {
+      "bytes": 219342,
+      "id_order_sha256": "740bea175b72c7c9e38bc50089065b83dfa72bc55d39cd4b4d06cbd1b720ab08",
+      "path": "/kaggle/input/datasets/nhatphatnguyen/c3-seed1/vietnamese-emoji-emotion-recognition/data/vigoemotions/val.csv",
+      "sha256": "d3a473a65bf10d3d07423306a4324e94c9979d42d58f6a05cceb4cc1cc4fcab0"
+    }
+  },
+  "emoji": "2.15.0",
+  "gensim": "4.4.0",
+  "git_commit_sha": null,
+  "gpu_models": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+  "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+  "pytorch": "2.10.0+cu128",
+  "scikit_learn": "1.6.1",
+  "transformers": "5.0.0",
+  "visible_gpu_count": 2
+}

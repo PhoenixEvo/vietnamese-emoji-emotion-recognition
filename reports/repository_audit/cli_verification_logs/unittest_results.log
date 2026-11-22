@@ -1,0 +1,24 @@
+test_checkpoint_headers_and_canonical_configs (test_reproducibility.TestArtifactAndThresholdConsistency.test_checkpoint_headers_and_canonical_configs) ... ok
+test_validation_only_threshold_guard_and_exact_refit (test_reproducibility.TestArtifactAndThresholdConsistency.test_validation_only_threshold_guard_and_exact_refit) ... ok
+test_verified_4a_and_historical_c3_bundles_aligned (test_reproducibility.TestArtifactAndThresholdConsistency.test_verified_4a_and_historical_c3_bundles_aligned) ... ok
+test_artifact_registry_and_manifest_complete (test_reproducibility.TestCLISafetyAndRegistry.test_artifact_registry_and_manifest_complete) ... ok
+test_cli_overwrite_protection_and_mixed_architecture_guard (test_reproducibility.TestCLISafetyAndRegistry.test_cli_overwrite_protection_and_mixed_architecture_guard) ... ok
+test_label_dictionary_and_emoji2vec_header (test_reproducibility.TestDataAndLabelIntegrity.test_label_dictionary_and_emoji2vec_header) ... ok
+test_vigoemotions_lf_hashes_counts_and_disjoint_ids (test_reproducibility.TestDataAndLabelIntegrity.test_vigoemotions_lf_hashes_counts_and_disjoint_ids) ... ok
+test_historical_c3_exact_metrics (test_reproducibility.TestMetricAndStatisticalReproduction.test_historical_c3_exact_metrics) ... ok
+test_paired_bootstrap_and_holm_bonferroni_properties (test_reproducibility.TestMetricAndStatisticalReproduction.test_paired_bootstrap_and_holm_bonferroni_properties) ... ok
+test_verified_4a_ensemble_metrics (test_reproducibility.TestMetricAndStatisticalReproduction.test_verified_4a_ensemble_metrics) ... ok
+test_all_cells_valid_unexecuted_python (test_strategy_b_notebook.NotebookChecks.test_all_cells_valid_unexecuted_python) ... ok
+test_default_cannot_train (test_strategy_b_notebook.NotebookChecks.test_default_cannot_train) ... ok
+test_embedded_bundle_hashes_match_actual_sources (test_strategy_b_notebook.NotebookChecks.test_embedded_bundle_hashes_match_actual_sources) ... ok
+test_hand_calculated_macro_all_28_labels (test_strategy_b_notebook.ScientificChecks.test_hand_calculated_macro_all_28_labels) ... ok
+test_holm_four_comparison_family (test_strategy_b_notebook.ScientificChecks.test_holm_four_comparison_family) ... ok
+test_identical_system_bootstrap_is_zero_not_significant (test_strategy_b_notebook.ScientificChecks.test_identical_system_bootstrap_is_zero_not_significant) ... ok
+test_paired_difference_sign_and_reproducibility (test_strategy_b_notebook.ScientificChecks.test_paired_difference_sign_and_reproducibility) ... ok
+test_probability_validation_rejects_invalid_arrays (test_strategy_b_notebook.ScientificChecks.test_probability_validation_rejects_invalid_arrays) ... ok
+test_training_go_and_budget_gates_before_work (test_strategy_b_notebook.ScientificChecks.test_training_go_and_budget_gates_before_work) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 11.699s
+
+OK

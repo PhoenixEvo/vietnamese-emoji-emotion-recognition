@@ -1,0 +1,53 @@
+# Canonical Controlled Baseline Configuration (C0 / B-C0)
+# Text-only ViSoBERT with normalized emoji->Vietnamese text descriptions,
+# masked mean pooling, and training-only Weighted BCE loss.
+experiment_id: c0_text_wbce
+description: "Controlled text-only baseline (C0 / B-C0): emoji->text normalization, MaskedMeanPooling, Weighted BCE"
+lineage: decisive_ablations_and_strategy_b
+
+model:
+  model_name: uitnlp/visobert
+  num_labels: 28
+  max_length: 160
+  use_fast_tokenizer: false
+  pooling: masked_mean
+  dropout: 0.2
+  use_emoji_branch: false
+  projection_order: none
+
+preprocessing:
+  apply_clean_text: true
+  replace_emoji_with_text: true
+  apply_pyvi: false
+  emoji_extraction: char_emoji_data
+  oov_policy: include_zero_in_mean_no_gate
+  emoji_package_version: "2.15.0"
+
+loss:
+  type: weighted_bce
+  use_pos_weight: true
+  pos_weight_formula: "(N - n_pos) / max(n_pos, 1.0)"
+  use_cb_reweighting: false
+
+training:
+  seeds: [42, 1, 7]
+  batch_size: 32
+  eval_batch_size: 64
+  learning_rate: 5.0e-5
+  weight_decay: 0.01
+  epochs: 12
+  warmup_epochs: 1.0
+  early_stopping_patience: 3
+  gradient_clip_norm: 1.0
+  precision: fp32
+  checkpoint_selection_metric: val_macro_f1_fixed_0_5
+
+thresholds:
+  source_split: validation
+  grid_start: 0.05
+  grid_stop_exclusive: 0.95
+  grid_step: 0.01
+  clip_min: 0.15
+  clip_max: 0.85
+  min_validation_positives: 10
+  low_support_default: 0.5

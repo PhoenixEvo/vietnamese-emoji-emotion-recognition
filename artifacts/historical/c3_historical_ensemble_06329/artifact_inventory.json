@@ -1,0 +1,14 @@
+{
+  "matches": [
+    "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB__seed42",
+    "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB_ensemble_seed1",
+    "/kaggle/input/datasets/nhatphatnguyen/vigoemo-artifacts/ASL_Emoji_CB_ensemble_seed7"
+  ],
+  "searched_roots": [
+    "/kaggle/input/datasets/nhatphatnguyen/c3-seed1/vietnamese-emoji-emotion-recognition",
+    "/kaggle/input/datasets/nhatphatnguyen/c3-seed1/vietnamese-emoji-emotion-recognition/outputs",
+    "/kaggle/input/vigoemo-artifacts",
+    "/kaggle/input/datasets",
+    "/kaggle/input"
+  ]
+}

@@ -1,0 +1,10 @@
+split,policy,emoji_version,comments,comments_with_emoji,emoji_comment_pct,occurrences,covered_occurrences,occurrence_coverage_pct,emoji2vec_vocab_size,emoji2vec_dim
+train,emoji_list_strip_vs,2.15.0,16531,4109,24.8563,7841,6525,83.2164,1661,300
+train,emoji_list_exact,2.15.0,16531,4109,24.8563,7841,6489,82.7573,1661,300
+train,char_emoji_data,2.15.0,16531,4054,24.5236,7645,5873,76.8215,1661,300
+validation,emoji_list_strip_vs,2.15.0,2066,508,24.5886,1063,808,76.0113,1661,300
+validation,emoji_list_exact,2.15.0,2066,508,24.5886,1063,805,75.7291,1661,300
+validation,char_emoji_data,2.15.0,2066,499,24.153,1002,694,69.2615,1661,300
+test,emoji_list_strip_vs,2.15.0,2067,536,25.9313,976,785,80.4303,1661,300
+test,emoji_list_exact,2.15.0,2067,536,25.9313,976,784,80.3279,1661,300
+test,char_emoji_data,2.15.0,2067,529,25.5926,960,700,72.9167,1661,300

@@ -1,0 +1,54 @@
+{
+  "emoji_package_version": "2.15.0",
+  "max_length": 128,
+  "preprocessing_version": "c3_clean_v1",
+  "pyvi_applied": false,
+  "splits": {
+    "test": {
+      "comments": 2067,
+      "comments_with_unicode_emoji": 536,
+      "difference_from_historical_check": 7,
+      "emoji_package_version": "2.15.0",
+      "historical_notebook_check_approximate": 529,
+      "percentage_with_unicode_emoji": 25.93130140299952,
+      "token_lengths": {
+        "maximum": 292,
+        "p50": 22.0,
+        "p90": 61.40000000000009,
+        "p95": 82.0,
+        "p99": 158.33999999999992
+      }
+    },
+    "train": {
+      "comments": 16531,
+      "comments_with_unicode_emoji": 4109,
+      "difference_from_historical_check": 55,
+      "emoji_package_version": "2.15.0",
+      "historical_notebook_check_approximate": 4054,
+      "percentage_with_unicode_emoji": 24.85633053051842,
+      "token_lengths": {
+        "maximum": 362,
+        "p50": 22.0,
+        "p90": 57.0,
+        "p95": 78.0,
+        "p99": 146.0
+      }
+    },
+    "validation": {
+      "comments": 2066,
+      "comments_with_unicode_emoji": 508,
+      "difference_from_historical_check": 9,
+      "emoji_package_version": "2.15.0",
+      "historical_notebook_check_approximate": 499,
+      "percentage_with_unicode_emoji": 24.588576960309776,
+      "token_lengths": {
+        "maximum": 272,
+        "p50": 21.0,
+        "p90": 56.0,
+        "p95": 77.75,
+        "p99": 150.3499999999999
+      }
+    }
+  },
+  "tokenizer": "uitnlp/visobert"
+}
