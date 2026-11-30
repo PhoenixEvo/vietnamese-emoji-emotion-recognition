@@ -16,7 +16,7 @@
 
 Both intervals contain zero. The test uses 10,000 paired resamples of aligned test rows with RNG seed 42 and a centered two-sided bootstrap p-value. The intervals describe test-row uncertainty conditional on the fitted checkpoints and thresholds. Seed sample SD describes variation across the three fitted seeds. Each ensemble averages aligned probabilities and fits thresholds on its averaged validation probabilities before applying them to test. mAP uses continuous probabilities across the 28 ordered labels. The historical A3 ensemble score of 0.6329 belongs to a separate execution. [Per-seed test scores](evidence/per_seed_results.csv) · [Seed and ensemble summary](evidence/matched_results.csv) · [Validation and test ensemble metrics](evidence/ensemble_metrics.json) · [Paired results](evidence/paired_tests.csv) · [Bootstrap method](evidence/bootstrap_manifest.json)
 
-The four-test Holm correction and integrated C0/C1/F7/F8 table await verified C0/C1 bundles for seeds 1 and 7 from Reviewer 1. The present packet contains C0 and C1 only for seed 42. The two loss families differ in both the objective and weighting, so this design does not estimate separate ASL and class-balancing effects.
+The integrated evaluation now covers 12 runs across C0, C1, F7 and F8. The F8–F7 estimates and raw p-values above match the four-cell replay. The Holm-adjusted p-values across the four planned tests are 0.637736 for optimized Macro-F1 and 0.211179 for mAP in the F8–F7 contrast. The integrated report records both contrasts and the limits on C0/C1 checkpoint and wrapper provenance. [Four-cell results and replay](FOUR_CELL.md)
 
 ## Run provenance and access
 
