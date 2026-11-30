@@ -1,0 +1,125 @@
+{
+  "purpose": "Locked shared data inputs for matched F7/F8",
+  "dataset": {
+    "name": "ViGoEmotions 2026",
+    "kaggle_handle": "nhatphatnguyen/vigoemotions",
+    "provider_id": 10829092,
+    "version": 3,
+    "source_request": [
+      "nhatphatnguyen/vigoemotions/3"
+    ],
+    "raw_mount_version_method": "Three raw split hashes and Emoji2Vec match independent Kaggle version-3 downloads. The archived provider catalog distinguishes v1 from v3, and v1 train bytes differ. The version-specific notebook metadata exposes the bare dataset slug.",
+    "provider_catalog_sha256": "c48f8f3805911f44d07bce1dbb236a6f144986920a7e35b1a29a2869c4739384",
+    "version_1_train_raw_sha256": "c56a6e8136f5ce51840139d7c9c3e32a089e4382c2d06621d5fe75bcaa7c95d4"
+  },
+  "splits": {
+    "train": {
+      "rows": 16531,
+      "target_shape": [
+        16531,
+        28
+      ],
+      "csv_sha256_lf": "9abcb2b7d9fadd9da043a3af43e8ee569f7099d87d20daf39a69e7e1a76c5624",
+      "ordered_ids_sha256": "fd204af31451a28c8875b857fde775a5dd5a336bbbd07d90e464d7dcbc327312",
+      "ordered_ids_sha256_lf_joined_audit": "242e9ea4bcaffa93e3b3e23bd746b303b9ab39739cd754bd88ef8efd2bc56d95",
+      "target_sha256_uint8_c_order": "09d8743dae211bb92113860410c6c7d55088990588d2f097f287ebeb83c087da",
+      "provider_v3_raw_csv_sha256": "d8c5302bfbfd42c83fc873aff104918fae62da0bad69768c0b46a23a680a218f",
+      "targets_npy_sha256": "6d0460799587dc46e8bd82625485042292bdaf6647f9e0e3fe22edc3fcb9e29e"
+    },
+    "val": {
+      "rows": 2066,
+      "target_shape": [
+        2066,
+        28
+      ],
+      "csv_sha256_lf": "d3a473a65bf10d3d07423306a4324e94c9979d42d58f6a05cceb4cc1cc4fcab0",
+      "ordered_ids_sha256": "1f19a0634550d5daeec61efdc9f9d898cca68b7daaaf2c0e7e20954c1adb7546",
+      "ordered_ids_sha256_lf_joined_audit": "740bea175b72c7c9e38bc50089065b83dfa72bc55d39cd4b4d06cbd1b720ab08",
+      "target_sha256_uint8_c_order": "f7c4a7e69a6d83e27b62d9ba2d74f78eb76e162d9de96c4395663bd7a881e6de",
+      "provider_v3_raw_csv_sha256": "7a2da63676e4ba2ca4a8c97d61f5d731181083c236591e74a345f124e6d65ff3",
+      "targets_npy_sha256": "85000d95feba54c1fbbdfd238682334fada7199d55403b2c8be7aa4789d29b2f"
+    },
+    "test": {
+      "rows": 2067,
+      "target_shape": [
+        2067,
+        28
+      ],
+      "csv_sha256_lf": "0f5fab6cbb2d02545d074dbd01bb6e3f24b2007ea9f3192305a029b5e17f654a",
+      "ordered_ids_sha256": "c4966dfeea8df74995bf490733e3881bff98a2bef1e9cad5a8d07079dec198ff",
+      "ordered_ids_sha256_lf_joined_audit": "e96818d9e3ab134d3c72d1e629c072a9ea0bbe4d86d932427141531df003479a",
+      "target_sha256_uint8_c_order": "09596bf9e63473e38717482b9809fe4594403f557c82d10e16e458abe7363058",
+      "provider_v3_raw_csv_sha256": "fa329b6116514f296e7a19e41fe1c6a4ffc840ca2d67c8e66822ec29fd3c09f8",
+      "targets_npy_sha256": "582225312bf5d958e59fcb37283ad69cbc928287be7f40ba934e7fb145cfac3c"
+    }
+  },
+  "overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "labels": {
+    "order": [
+      "amusement",
+      "excitement",
+      "joy",
+      "love",
+      "desire",
+      "optimism",
+      "caring",
+      "pride",
+      "admiration",
+      "gratitude",
+      "relief",
+      "approval",
+      "realization",
+      "surprise",
+      "curiosity",
+      "confusion",
+      "fear",
+      "nervousness",
+      "remorse",
+      "embarrassment",
+      "disappointment",
+      "sadness",
+      "grief",
+      "disgust",
+      "anger",
+      "annoyance",
+      "disapproval",
+      "neutral"
+    ],
+    "label_dict_file": {
+      "path": "docs/label_dict.json",
+      "sha256": "5015c6952d46df7fb1fafebedb9313bfff517e777fe3a80f2324a0f4bf0a371e"
+    },
+    "order_lf_join_sha256": "49daf3c32883498eb9c8825eab46ac605fdd194cba46f8c31e76214560859dd6"
+  },
+  "emoji2vec": {
+    "dimensions": 300,
+    "entries": 1661,
+    "used_by_model_in": [
+      "F8"
+    ],
+    "checked_for": [
+      "F7",
+      "F8"
+    ],
+    "sha256": "ca13da2b9a5329ee346d75f49a821e56c990373f637086a7e70cbc96c2fda11c"
+  },
+  "hash_rules": {
+    "canonical_csv": "replace CRLF with LF before hashing and training",
+    "ordered_ids_sha256": "SHA-256 of UTF-8 compact JSON array in the exact input order",
+    "ordered_ids_sha256_lf_joined_audit": "alternate audit SHA-256 of LF-joined IDs; no terminal LF",
+    "target_sha256_uint8_c_order": "SHA-256 of the row-major uint8 multilabel matrix bytes"
+  },
+  "observed_uses": [
+    "R3-F7-S42-A01",
+    "R3-F7-S1-A01",
+    "R3-F7-S7-A01",
+    "R3-F8-S42-A01",
+    "R3-F8-S1-A01",
+    "R3-F8-S7-A01"
+  ],
+  "r1_contract_canonical_json_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7"
+}
