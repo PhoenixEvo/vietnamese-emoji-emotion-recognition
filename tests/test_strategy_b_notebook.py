@@ -120,9 +120,15 @@ class NotebookChecks(unittest.TestCase):
                 self.assertNotIn("..", Path(name).parts)
                 if name.endswith(".py"):
                     ast.parse(archive.read(name))
-            original = (REPO / "scripts/run_decisive_ablations.py").read_bytes()
-            self.assertEqual(archive.read("strategy_b_legacy.py"), original)
-            self.assertEqual(archive.read("strategy_b_campaign.py"), (REPO / "scripts/strategy_b_campaign.py").read_bytes())
+            for member, path in (
+                ("strategy_b_legacy.py", "scripts/run_decisive_ablations.py"),
+                ("strategy_b_campaign.py", "scripts/strategy_b_campaign.py"),
+            ):
+                with self.subTest(member=member):
+                    # Git may materialize Python sources with CRLF on Windows.
+                    embedded = archive.read(member).replace(b"\r\n", b"\n")
+                    checkout = (REPO / path).read_bytes().replace(b"\r\n", b"\n")
+                    self.assertEqual(embedded, checkout)
             self.assertEqual(archive.read("emoji2vec.bin"), (REPO / "data/emoji2vec.bin").read_bytes())
 
 

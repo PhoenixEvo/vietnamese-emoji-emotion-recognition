@@ -1,0 +1,57 @@
+experiment_id: F7
+description: Reviewer 3 matched F7; ASL with train-only positive-term CB
+lineage: r3_matched_section_6_4
+model:
+  model_name: uitnlp/visobert
+  num_labels: 28
+  max_length: 160
+  use_fast_tokenizer: false
+  pooling: masked_mean
+  dropout: 0.2
+  use_emoji_branch: false
+  emoji_dim: 300
+  projection_order: none
+  revision: 196a62afad9cbe4f52a54aabad828b13f0eec59a
+preprocessing:
+  apply_clean_text: true
+  replace_emoji_with_text: true
+  apply_pyvi: false
+  emoji_extraction: char_emoji_data
+  oov_policy: include_zero_in_mean_no_gate
+  emoji_package_version: 2.15.0
+loss:
+  type: asl_cb
+  gamma_negative: 4.0
+  gamma_positive: 0.0
+  probability_clip: 0.05
+  eps: 1.0e-08
+  use_cb_reweighting: true
+  effective_number_beta: 0.999
+  cb_normalization: unit_mean_positive_term
+training:
+  seeds:
+  - 42
+  - 1
+  - 7
+  batch_size: 32
+  eval_batch_size: 64
+  learning_rate: 5.0e-05
+  weight_decay: 0.01
+  epochs: 12
+  warmup_epochs: 1.0
+  early_stopping_patience: 3
+  gradient_clip_norm: 1.0
+  precision: fp32
+  checkpoint_selection_metric: val_macro_f1_fixed_0_5
+  num_workers: 2
+  gradient_accumulation_steps: 1
+  devices_per_process: 1
+thresholds:
+  source_split: validation
+  grid_start: 0.05
+  grid_stop_exclusive: 0.95
+  grid_step: 0.01
+  clip_min: 0.15
+  clip_max: 0.85
+  min_validation_positives: 10
+  low_support_default: 0.5
