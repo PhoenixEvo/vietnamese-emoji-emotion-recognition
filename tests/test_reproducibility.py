@@ -160,15 +160,28 @@ class TestArtifactAndThresholdConsistency(unittest.TestCase):
 
         cfg_dir = REPO_ROOT / "configs" / "canonical"
         cfg_files = sorted(cfg_dir.glob("*.yaml"))
-        self.assertEqual(len(cfg_files), 5)
+        self.assertEqual(
+            {path.name for path in cfg_files},
+            {
+                "4a_a3_emovis_asl_cb_historical.yaml",
+                "b_a3_emovis_asl_cb.yaml",
+                "c0_text_wbce.yaml",
+                "c1_emoji2vec_wbce.yaml",
+                "c2_raw_unicode_wbce.yaml",
+                "f7_r3_matched.yaml",
+                "f8_r3_matched.yaml",
+            },
+        )
         for cfg_path in cfg_files:
             cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
             self.assertIn("experiment_id", cfg)
             self.assertEqual(cfg["thresholds"]["source_split"], "validation")
             if cfg_path.name == "4a_a3_emovis_asl_cb_historical.yaml":
                 self.assertEqual(cfg["model"]["projection_order"], "linear_layernorm_gelu")
-            elif cfg_path.name in ("c1_emoji2vec_wbce.yaml", "b_a3_emovis_asl_cb.yaml"):
+            elif cfg_path.name in ("c1_emoji2vec_wbce.yaml", "b_a3_emovis_asl_cb.yaml", "f8_r3_matched.yaml"):
                 self.assertEqual(cfg["model"]["projection_order"], "linear_gelu_layernorm")
+            elif cfg_path.name == "f7_r3_matched.yaml":
+                self.assertEqual(cfg["model"]["projection_order"], "none")
 
 
 class TestMetricAndStatisticalReproduction(unittest.TestCase):

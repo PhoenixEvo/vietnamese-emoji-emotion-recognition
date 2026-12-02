@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "files_with_verified_sha256": 47,
+  "runs": 12,
+  "independent_sklearn_ensemble_metrics": 32,
+  "f8_f7_match_prior_replay_hashes": [
+    "F7/labels.json",
+    "F7/metrics.json",
+    "F7/probs_test.npy",
+    "F7/probs_val.npy",
+    "F7/sources.json",
+    "F7/targets_test.npy",
+    "F7/targets_val.npy",
+    "F7/test_sample_ids.npy",
+    "F7/thresholds.npy",
+    "F7/val_sample_ids.npy",
+    "F8/labels.json",
+    "F8/metrics.json",
+    "F8/probs_test.npy",
+    "F8/probs_val.npy",
+    "F8/sources.json",
+    "F8/targets_test.npy",
+    "F8/targets_val.npy",
+    "F8/test_sample_ids.npy",
+    "F8/thresholds.npy",
+    "F8/val_sample_ids.npy",
+    "bootstrap_F8-F7.npy"
+  ],
+  "f8_f7_raw_paired_rows_match": true,
+  "holm_in_raw_p_order": [
+    {
+      "contrast": "F8-F7",
+      "metric": "map",
+      "p_raw": 0.0527947205279472,
+      "p_holm": 0.2111788821117888
+    },
+    {
+      "contrast": "C1-C0",
+      "metric": "map",
+      "p_raw": 0.14038596140385962,
+      "p_holm": 0.42115788421157885
+    },
+    {
+      "contrast": "C1-C0",
+      "metric": "mf1_opt",
+      "p_raw": 0.31886811318868113,
+      "p_holm": 0.6377362263773623
+    },
+    {
+      "contrast": "F8-F7",
+      "metric": "mf1_opt",
+      "p_raw": 0.6223377662233777,
+      "p_holm": 0.6377362263773623
+    }
+  ]
+}

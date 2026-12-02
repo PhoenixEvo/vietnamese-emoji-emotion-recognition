@@ -1,0 +1,94 @@
+{
+  "reference_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+  "model_revision": "196a62afad9cbe4f52a54aabad828b13f0eec59a",
+  "seeds": [
+    42,
+    1,
+    7
+  ],
+  "sources": {
+    "F7": [
+      {
+        "run_id": "R3-F7-S42-A01",
+        "seed": 42,
+        "cell": "F7",
+        "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+        "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+        "checkpoint_sha256": "d436688966b34f37bbf30bda7d95ff9828ea11ce0cf435fd6584501dcfc8f84b",
+        "checksums_sha256": "2eb7c0ab32dc25c0c1c7aba3784aa095de378c8da126e92ab70b6f4a73e96462"
+      },
+      {
+        "run_id": "R3-F7-S1-A01",
+        "seed": 1,
+        "cell": "F7",
+        "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+        "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+        "checkpoint_sha256": "2b1f5a917bdae422249661d87f27c1a3bede212c563805bd23c4f816d697ed65",
+        "checksums_sha256": "7fc1e56d0dc8ab942710c92da570cc3cfc0686855718df5786dcbadad300de9c"
+      },
+      {
+        "run_id": "R3-F7-S7-A01",
+        "seed": 7,
+        "cell": "F7",
+        "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+        "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+        "checkpoint_sha256": "78e273c8630efd16fa62509a97e8e4244fb50677ab895e9affffb46ccf9b9c90",
+        "checksums_sha256": "6e9a61c0d33923a79125388b6ba05ac6f5dea464fa9e88c03f364cdb6fc7e684"
+      }
+    ],
+    "F8": [
+      {
+        "run_id": "R3-F8-S42-A01",
+        "seed": 42,
+        "cell": "F8",
+        "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+        "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+        "checkpoint_sha256": "d6a7cc0902212d56670e7b3126bfcb8825d661568295b3d5d1f044f7db3b5878",
+        "checksums_sha256": "caa961f6349c124724afe099d16ed4e36937ad8a3b01823152ea6189eef123e2"
+      },
+      {
+        "run_id": "R3-F8-S1-A01",
+        "seed": 1,
+        "cell": "F8",
+        "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+        "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+        "checkpoint_sha256": "db8b96d5f5175b48ce54037664f3f6ad8682aa2a8a2893d6eadf5611bf7dd2ff",
+        "checksums_sha256": "8cb293a484c321faca6546e6880869530b1b0969222d534ab2abf2343df28d24"
+      },
+      {
+        "run_id": "R3-F8-S7-A01",
+        "seed": 7,
+        "cell": "F8",
+        "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+        "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+        "checkpoint_sha256": "0b65c41e7aff45eb382e021d9614412b7d3dce126cc15900d21b94861d9b2cbe",
+        "checksums_sha256": "a2ce936a96b72674980cf85ca686fc2f28cb12d3baa66f4a3d1e09b0d889c28f"
+      }
+    ]
+  },
+  "draws": 10000,
+  "production_draws": 10000,
+  "rng_seed": 42,
+  "rng": "NumPy default_rng/PCG64; each draw samples N aligned test rows uniformly with replacement",
+  "numpy_version": "2.2.6",
+  "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "cli_sha256": "dc471c4a96dd06d6d1745ec68b6c3ca39353cb2db0c69c415fa6c5866d99e92e",
+  "metric_module_sha256": "d60a48f5975ac752b7da87bf7246f886fb65ee5056e1de9b59c951784714ed66",
+  "thresholds": "Each ensemble fits its per-label thresholds on mean validation probabilities, then freezes them.",
+  "metrics": "All 28 labels. Undefined F1 and AP contribute zero. AP groups ties and uses continuous scores.",
+  "estimand": "Candidate minus reference test metric of the three-checkpoint probability ensemble. Paired uncertainty is conditional on these fitted checkpoints and thresholds.",
+  "ci": "Marginal 95% percentile interval over paired test rows; does not include training-seed uncertainty.",
+  "p_method": "Approximate two-sided centered paired bootstrap under null delta=0, (1 + count(abs(delta_star - point_delta) >= abs(point_delta))) / (B + 1).",
+  "family": [
+    "C1-C0/mf1_opt",
+    "C1-C0/map",
+    "F8-F7/mf1_opt",
+    "F8-F7/map"
+  ],
+  "correction": "Holm across all four tests; pending if either pair is unavailable.",
+  "family_complete": false,
+  "array_columns": [
+    "mf1_opt",
+    "map"
+  ]
+}
