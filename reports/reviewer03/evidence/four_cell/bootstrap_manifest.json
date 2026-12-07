@@ -9,13 +9,16 @@
   "sources": {
     "C0": [
       {
-        "run_id": "R1-C0-s42",
-        "seed": 42,
         "cell": "C0",
+        "seed": 42,
+        "run_id": "R1V2-p02-rerun-20261127-C0-s42",
         "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
         "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
-        "checkpoint_sha256": "970ab395cf6bd93415de7aaad60c40efa23d6dfdec93b738f25a72caddde20cb",
-        "checksums_sha256": "770523c93b64c6315c2a1e63fc6c9611c0e01bc0dba2b7e93b28be61b41a7a4e"
+        "checkpoint_sha256": "590b72492b13c4fb7f9f37bbdcf863ab7896541d1bd009b17c1d4f7ec3a2e9da",
+        "checksums_sha256": "bcf6a7969ba2daa946b2794273e71115a945d3da44533b40a9be69b29b447611",
+        "actual_contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+        "execution_receipt_sha256": "dce4857aca8ab3bd4dfe207d25e3b8138b77d6da6f03966e5c54ed877a910354",
+        "checkpoint_evidence": "producer hash and logged reload; local binary absent"
       },
       {
         "cell": "C0",
@@ -44,13 +47,16 @@
     ],
     "C1": [
       {
-        "run_id": "R1-C1-s42",
-        "seed": 42,
         "cell": "C1",
+        "seed": 42,
+        "run_id": "R1V2-p02-rerun-20261127-C1-s42",
         "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
         "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
-        "checkpoint_sha256": "3f5b28c6d89331e0df799fc33b20f084c95db26660b607367c47bf0989741740",
-        "checksums_sha256": "525c541ab51087d75d8be3c2c164ebcaad3478f2799dfecdb708d380157ad930"
+        "checkpoint_sha256": "3c82da4a46a4f0f2c9566ff896b9f87f5526b88e25700438260292b4176cd308",
+        "checksums_sha256": "95b768364714b45042c8b820cde9dc8deeb8573f28e8e5c0fd58b56d1e9a15e0",
+        "actual_contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+        "execution_receipt_sha256": "c740d10f118c57d2d7d9a68b04d1b3f1d9ed628d556ba6c5ba40002f29760768",
+        "checkpoint_evidence": "producer hash and logged reload; local binary absent"
       },
       {
         "cell": "C1",

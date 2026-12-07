@@ -1,0 +1,471 @@
+{
+  "status": "PASS",
+  "runs": {
+    "C0/42": {
+      "run_id": "R1-C0-s42",
+      "seed": 42,
+      "cell": "C0",
+      "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "970ab395cf6bd93415de7aaad60c40efa23d6dfdec93b738f25a72caddde20cb",
+      "checksums_sha256": "770523c93b64c6315c2a1e63fc6c9611c0e01bc0dba2b7e93b28be61b41a7a4e",
+      "actual_contract_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "checkpoint_evidence": "prior Reviewer 1 full CPU verification receipt",
+      "verification_receipt_sha256": "276d401157a40d5696bd464aa5cfaa2537a1f32901fa1b6d0692803f5d227a78",
+      "checkpoint_binary_present": false,
+      "best_epoch": 12,
+      "train_log_bytes": 0,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6346577125757081,
+          "mf1_fix": 0.6217760852398702,
+          "micro_f1": 0.6398929049531459,
+          "map": 0.6419803928188167
+        },
+        "test": {
+          "mf1_opt": 0.6210272264003988,
+          "mf1_fix": 0.6209660112607583,
+          "micro_f1": 0.6353624591552705,
+          "map": 0.6516243255610294
+        }
+      }
+    },
+    "C0/1": {
+      "cell": "C0",
+      "seed": 1,
+      "run_id": "R1V2-p02-rerun-20261127-C0-s1",
+      "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "ed0312e268520e104a9221c0de76634a2a7597fbbb5ae625a8576cfa3a369c1e",
+      "checksums_sha256": "f12eb2a1ecd79c1a0c5f167d2b53741e16b202c4da8bc8c2c5b9a642b4e90710",
+      "actual_contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+      "execution_receipt_sha256": "6261cec7b4b8d3d59490e019bc29556cc5311084a56619ec8a34b3c705f6b933",
+      "checkpoint_evidence": "producer hash and logged reload; local binary absent",
+      "zip": {
+        "sha256": "86c7988434c49f21a08f5ac5de02e1895beb9c1d86b1d4b5803644ba12f31f4b",
+        "bytes": 542096,
+        "members_verified": 21
+      },
+      "archive": "C0_seed_1.zip",
+      "verified_fields": [
+        "configs",
+        "data",
+        "execution",
+        "label_order",
+        "model_files",
+        "model_revision",
+        "runtime",
+        "seeds",
+        "source_commit"
+      ],
+      "raw_contract_sha256": "3971ce4f5eacfb7ee0fa8283981466e2a12bc5e7df4dbcafbaf83a4274c49b31",
+      "wrapper_sha256": "a4bf5eff2793c4d3a3aab8dfcdd5c559278b6700f1617320234d6ca5e3d1ac58",
+      "logging_helper_sha256": "288dc447dab8d920b7291533121996ec4a455d25d1b406235e5ba70a97fe5cba",
+      "resolved_config_sha256": "56a3f68fdd99302d5076326e2a7602e52c7d9f8bb235e00d79f85b31346ab83a",
+      "pip_freeze_sha256": "34f0f3716417ceda89cd1827908f8684915891956bb41fcbd86e67267aee65af",
+      "history": {
+        "config": "C0",
+        "seed": 1,
+        "max_epochs": 12,
+        "patience": 3,
+        "epochs_completed": 11,
+        "best_epoch": 8,
+        "best_val_macro_f1_fixed_0_5": 0.6212328484932731,
+        "stopping_reason": "early_stopping"
+      },
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6372427671978874,
+          "mf1_fix": 0.6212328484932731,
+          "micro_f1": 0.6421015095685249,
+          "map": 0.6468398294532969
+        },
+        "test": {
+          "mf1_opt": 0.6168142240024455,
+          "mf1_fix": 0.6120696937212583,
+          "micro_f1": 0.6302350554826393,
+          "map": 0.6531398431168817
+        }
+      },
+      "checkpoint_binary_present": false,
+      "execution_receipt_scope": "command status and stdout only"
+    },
+    "C0/7": {
+      "cell": "C0",
+      "seed": 7,
+      "run_id": "R1V2-p02-rerun-20261127-C0-s7",
+      "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "04a87104eb26aa3ef828c9c0decba0cec80136f3865f7b8a4a8156276db14306",
+      "checksums_sha256": "0c3fa3d09b7c14c88509a1286dc1a4cd1f36c920064a687ab4baacf2e0dcf118",
+      "actual_contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+      "execution_receipt_sha256": "bc3fbf78189bb5400429661f238667b79dde15253f7f8f5062109d6f15ebaa74",
+      "checkpoint_evidence": "producer hash and logged reload; local binary absent",
+      "zip": {
+        "sha256": "396e3e846461892e9fde9e3626ae3d2495def69c91e186750a760bda50e085e0",
+        "bytes": 542273,
+        "members_verified": 21
+      },
+      "archive": "C0_seed_7.zip",
+      "verified_fields": [
+        "configs",
+        "data",
+        "execution",
+        "label_order",
+        "model_files",
+        "model_revision",
+        "runtime",
+        "seeds",
+        "source_commit"
+      ],
+      "raw_contract_sha256": "3971ce4f5eacfb7ee0fa8283981466e2a12bc5e7df4dbcafbaf83a4274c49b31",
+      "wrapper_sha256": "a4bf5eff2793c4d3a3aab8dfcdd5c559278b6700f1617320234d6ca5e3d1ac58",
+      "logging_helper_sha256": "288dc447dab8d920b7291533121996ec4a455d25d1b406235e5ba70a97fe5cba",
+      "resolved_config_sha256": "4206942ea2b631d2d3477eb6d9b32eb7b9133f7c1aa371a35b9d33a59663bc73",
+      "pip_freeze_sha256": "34f0f3716417ceda89cd1827908f8684915891956bb41fcbd86e67267aee65af",
+      "history": {
+        "config": "C0",
+        "seed": 7,
+        "max_epochs": 12,
+        "patience": 3,
+        "epochs_completed": 12,
+        "best_epoch": 12,
+        "best_val_macro_f1_fixed_0_5": 0.6211947915225536,
+        "stopping_reason": "max_epochs"
+      },
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6356182175480826,
+          "mf1_fix": 0.6211947915225536,
+          "micro_f1": 0.6390220517737296,
+          "map": 0.6464731155944208
+        },
+        "test": {
+          "mf1_opt": 0.6208924657238123,
+          "mf1_fix": 0.6193878598980476,
+          "micro_f1": 0.6312642028465495,
+          "map": 0.648844745774554
+        }
+      },
+      "checkpoint_binary_present": false,
+      "execution_receipt_scope": "command status and stdout only"
+    },
+    "C1/42": {
+      "run_id": "R1-C1-s42",
+      "seed": 42,
+      "cell": "C1",
+      "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "3f5b28c6d89331e0df799fc33b20f084c95db26660b607367c47bf0989741740",
+      "checksums_sha256": "525c541ab51087d75d8be3c2c164ebcaad3478f2799dfecdb708d380157ad930",
+      "actual_contract_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "checkpoint_evidence": "prior Reviewer 1 full CPU verification receipt",
+      "verification_receipt_sha256": "a633eb5488d3eaaf1f438fdf35e6f075b35ba2877b0fb835799e7beb68f4bc98",
+      "checkpoint_binary_present": false,
+      "best_epoch": 12,
+      "train_log_bytes": 0,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.638437980685311,
+          "mf1_fix": 0.6219946243276292,
+          "micro_f1": 0.6443116693086209,
+          "map": 0.6500673161380554
+        },
+        "test": {
+          "mf1_opt": 0.6180020754777126,
+          "mf1_fix": 0.6178131553601086,
+          "micro_f1": 0.6328684050939963,
+          "map": 0.6554400657357967
+        }
+      }
+    },
+    "C1/1": {
+      "cell": "C1",
+      "seed": 1,
+      "run_id": "R1V2-p02-rerun-20261127-C1-s1",
+      "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "2524daee58a234e8871937585a87f11bd19faffe428374e1cf2458affcc6770d",
+      "checksums_sha256": "79a3d5a239ad35ae6dc4d52ab644ac17da2bcc595458d5bbb712932ff6bc955f",
+      "actual_contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+      "execution_receipt_sha256": "83fc36bfa9e2e9b00245185b16713499ca4930cb0175325d993d42e101cbd9a9",
+      "checkpoint_evidence": "producer hash and logged reload; local binary absent",
+      "zip": {
+        "sha256": "695f445f2bc2ea9161614ac84ba7954ac54a055c84a3b529f27614430ae112ee",
+        "bytes": 549632,
+        "members_verified": 21
+      },
+      "archive": "C1_seed_1.zip",
+      "verified_fields": [
+        "configs",
+        "data",
+        "execution",
+        "label_order",
+        "model_files",
+        "model_revision",
+        "runtime",
+        "seeds",
+        "source_commit"
+      ],
+      "raw_contract_sha256": "3971ce4f5eacfb7ee0fa8283981466e2a12bc5e7df4dbcafbaf83a4274c49b31",
+      "wrapper_sha256": "a4bf5eff2793c4d3a3aab8dfcdd5c559278b6700f1617320234d6ca5e3d1ac58",
+      "logging_helper_sha256": "288dc447dab8d920b7291533121996ec4a455d25d1b406235e5ba70a97fe5cba",
+      "resolved_config_sha256": "26fbb31032f9804624cbef050ae9b577960dcb919d083b1de15d07d42c2ff140",
+      "pip_freeze_sha256": "34f0f3716417ceda89cd1827908f8684915891956bb41fcbd86e67267aee65af",
+      "history": {
+        "config": "C1",
+        "seed": 1,
+        "max_epochs": 12,
+        "patience": 3,
+        "epochs_completed": 12,
+        "best_epoch": 12,
+        "best_val_macro_f1_fixed_0_5": 0.617130221884122,
+        "stopping_reason": "max_epochs"
+      },
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6371920002059895,
+          "mf1_fix": 0.617130221884122,
+          "micro_f1": 0.6411448140900196,
+          "map": 0.6503443217227243
+        },
+        "test": {
+          "mf1_opt": 0.6178619931382894,
+          "mf1_fix": 0.6130852782270789,
+          "micro_f1": 0.6277177213652375,
+          "map": 0.6557245002884274
+        }
+      },
+      "checkpoint_binary_present": false,
+      "execution_receipt_scope": "command status and stdout only"
+    },
+    "C1/7": {
+      "cell": "C1",
+      "seed": 7,
+      "run_id": "R1V2-p02-rerun-20261127-C1-s7",
+      "protocol_sha256": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "499f4dfdcf5c815fe079142a35a1e7ee5a835ea26ee6d0ee162c0c51d8f2b002",
+      "checksums_sha256": "3488d58229074fc5b77d97c9c1f6b36c9ca0c90f6e1310f296ce7f5ac34790ca",
+      "actual_contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+      "execution_receipt_sha256": "272cd19ae4b393fbc93fb0d6696ceeed0bd80d25dc663715992756870e0ca8ff",
+      "checkpoint_evidence": "producer hash and logged reload; local binary absent",
+      "zip": {
+        "sha256": "c90f54ad2b13607a0377c16d7b938d45d20696687f4d25f13502a33b8cae9d4b",
+        "bytes": 549685,
+        "members_verified": 21
+      },
+      "archive": "C1_seed_7.zip",
+      "verified_fields": [
+        "configs",
+        "data",
+        "execution",
+        "label_order",
+        "model_files",
+        "model_revision",
+        "runtime",
+        "seeds",
+        "source_commit"
+      ],
+      "raw_contract_sha256": "3971ce4f5eacfb7ee0fa8283981466e2a12bc5e7df4dbcafbaf83a4274c49b31",
+      "wrapper_sha256": "a4bf5eff2793c4d3a3aab8dfcdd5c559278b6700f1617320234d6ca5e3d1ac58",
+      "logging_helper_sha256": "288dc447dab8d920b7291533121996ec4a455d25d1b406235e5ba70a97fe5cba",
+      "resolved_config_sha256": "8687123379c58faab1bc7fd16b1c65b77e6096359a1370031fa5331f826bdcf3",
+      "pip_freeze_sha256": "34f0f3716417ceda89cd1827908f8684915891956bb41fcbd86e67267aee65af",
+      "history": {
+        "config": "C1",
+        "seed": 7,
+        "max_epochs": 12,
+        "patience": 3,
+        "epochs_completed": 12,
+        "best_epoch": 12,
+        "best_val_macro_f1_fixed_0_5": 0.6247780757856384,
+        "stopping_reason": "max_epochs"
+      },
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6419272329830623,
+          "mf1_fix": 0.6247780757856384,
+          "micro_f1": 0.6426692178904568,
+          "map": 0.647740453281957
+        },
+        "test": {
+          "mf1_opt": 0.6233382182701565,
+          "mf1_fix": 0.618086893019823,
+          "micro_f1": 0.6346704871060171,
+          "map": 0.6586846718119146
+        }
+      },
+      "checkpoint_binary_present": false,
+      "execution_receipt_scope": "command status and stdout only"
+    },
+    "F7/42": {
+      "run_id": "R3-F7-S42-A01",
+      "seed": 42,
+      "cell": "F7",
+      "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "d436688966b34f37bbf30bda7d95ff9828ea11ce0cf435fd6584501dcfc8f84b",
+      "checksums_sha256": "2eb7c0ab32dc25c0c1c7aba3784aa095de378c8da126e92ab70b6f4a73e96462",
+      "checkpoint_evidence": "local checksum, CPU checkpoint load and epoch verified",
+      "checkpoint_binary_present": true,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6287528886460635,
+          "mf1_fix": 0.5892689098799275,
+          "micro_f1": 0.6336019838809671,
+          "map": 0.6460009446145899
+        },
+        "test": {
+          "mf1_opt": 0.6115602808451774,
+          "mf1_fix": 0.5893540402049726,
+          "micro_f1": 0.623175751528003,
+          "map": 0.6549883530234263
+        }
+      }
+    },
+    "F7/1": {
+      "run_id": "R3-F7-S1-A01",
+      "seed": 1,
+      "cell": "F7",
+      "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "2b1f5a917bdae422249661d87f27c1a3bede212c563805bd23c4f816d697ed65",
+      "checksums_sha256": "7fc1e56d0dc8ab942710c92da570cc3cfc0686855718df5786dcbadad300de9c",
+      "checkpoint_evidence": "local checksum, CPU checkpoint load and epoch verified",
+      "checkpoint_binary_present": true,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6257060658901735,
+          "mf1_fix": 0.5967199430431308,
+          "micro_f1": 0.6297700277988375,
+          "map": 0.634840556995359
+        },
+        "test": {
+          "mf1_opt": 0.6051898201621099,
+          "mf1_fix": 0.591153284181278,
+          "micro_f1": 0.6190056639395847,
+          "map": 0.6383266979476039
+        }
+      }
+    },
+    "F7/7": {
+      "run_id": "R3-F7-S7-A01",
+      "seed": 7,
+      "cell": "F7",
+      "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "78e273c8630efd16fa62509a97e8e4244fb50677ab895e9affffb46ccf9b9c90",
+      "checksums_sha256": "6e9a61c0d33923a79125388b6ba05ac6f5dea464fa9e88c03f364cdb6fc7e684",
+      "checkpoint_evidence": "local checksum, CPU checkpoint load and epoch verified",
+      "checkpoint_binary_present": true,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6382959471965856,
+          "mf1_fix": 0.5954448375436809,
+          "micro_f1": 0.6402439024390244,
+          "map": 0.6441225210977606
+        },
+        "test": {
+          "mf1_opt": 0.6024200743717049,
+          "mf1_fix": 0.595940990479443,
+          "micro_f1": 0.6156570127734918,
+          "map": 0.6436837983412345
+        }
+      }
+    },
+    "F8/42": {
+      "run_id": "R3-F8-S42-A01",
+      "seed": 42,
+      "cell": "F8",
+      "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "d6a7cc0902212d56670e7b3126bfcb8825d661568295b3d5d1f044f7db3b5878",
+      "checksums_sha256": "caa961f6349c124724afe099d16ed4e36937ad8a3b01823152ea6189eef123e2",
+      "checkpoint_evidence": "local checksum, CPU checkpoint load and epoch verified",
+      "checkpoint_binary_present": true,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6249425493814776,
+          "mf1_fix": 0.598841217024173,
+          "micro_f1": 0.6316175571585768,
+          "map": 0.6367052925933487
+        },
+        "test": {
+          "mf1_opt": 0.612027075652426,
+          "mf1_fix": 0.5996655422424727,
+          "micro_f1": 0.6224762831427877,
+          "map": 0.6416917868252244
+        }
+      }
+    },
+    "F8/1": {
+      "run_id": "R3-F8-S1-A01",
+      "seed": 1,
+      "cell": "F8",
+      "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "db8b96d5f5175b48ce54037664f3f6ad8682aa2a8a2893d6eadf5611bf7dd2ff",
+      "checksums_sha256": "8cb293a484c321faca6546e6880869530b1b0969222d534ab2abf2343df28d24",
+      "checkpoint_evidence": "local checksum, CPU checkpoint load and epoch verified",
+      "checkpoint_binary_present": true,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6310685986489578,
+          "mf1_fix": 0.6023059078350901,
+          "micro_f1": 0.6387330091033795,
+          "map": 0.6389218292012397
+        },
+        "test": {
+          "mf1_opt": 0.6145415651735562,
+          "mf1_fix": 0.6019594393083005,
+          "micro_f1": 0.6281875855205872,
+          "map": 0.6485572691369871
+        }
+      }
+    },
+    "F8/7": {
+      "run_id": "R3-F8-S7-A01",
+      "seed": 7,
+      "cell": "F8",
+      "protocol_sha256": "c45af9fe028e590b287676cc0bf55628e7f2e256b8672c30db05e6b040c62a46",
+      "source_commit": "8cab79a1d673aa075c9d575180a3192e4c5705da",
+      "checkpoint_sha256": "0b65c41e7aff45eb382e021d9614412b7d3dce126cc15900d21b94861d9b2cbe",
+      "checksums_sha256": "a2ce936a96b72674980cf85ca686fc2f28cb12d3baa66f4a3d1e09b0d889c28f",
+      "checkpoint_evidence": "local checksum, CPU checkpoint load and epoch verified",
+      "checkpoint_binary_present": true,
+      "thresholds_refit": "EXACT",
+      "scores": {
+        "val": {
+          "mf1_opt": 0.6325867094709806,
+          "mf1_fix": 0.6023960535513116,
+          "micro_f1": 0.6363199615661782,
+          "map": 0.6360173239328998
+        },
+        "test": {
+          "mf1_opt": 0.6232502545186488,
+          "mf1_fix": 0.5994826177505216,
+          "micro_f1": 0.6288945025863106,
+          "map": 0.6477173812628092
+        }
+      }
+    }
+  },
+  "parent_contract": "935e845bd2c586e39e16da89839eab6744e84009f983a67b24c112cd3b0a15e7",
+  "new_contract": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+  "admission_policy": "P02 admitted by equal validated scientific fields and checks, preserving actual hashes; checkpoint claim documented as producer evidence only.",
+  "wrapper_source_available": false,
+  "logging_helper_source_available": false,
+  "new_wrapper_behavior_limit": "Wrapper and logging-helper source are absent from the packet, so logging-only source changes cannot be independently checked. The shared training implementation hash, resources, resolved recipe, runtime, approval, argv, history and predictions agree with the frozen baseline."
+}
