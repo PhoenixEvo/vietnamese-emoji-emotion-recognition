@@ -1,8 +1,10 @@
-# Reviewer 3 matched F7/F8 results
+# Reviewer 3 experiment handoff
+
+**2 December 2026** · Canonical CPU reconciliation is complete. The revised C0/C1 ensembles supersede the earlier mixed-campaign results in PR #1. The files linked below are the current evidence. Human P06, final manuscript review and publication approval remain open. [Final handoff checklist](FINAL_HANDOFF_CHECKLIST.md)
 
 **Status** · Six of six training runs verified on 30 November 2026. F7 and F8 share the same text descriptions, masked-mean ViSoBERT, ASL with training-only class-balanced positive-term weights, and validation protocol. F8 adds the Emoji2Vec branch and fusion head. This comparison estimates the effect of that branch under ASL+CB. [F7 configuration](../../configs/canonical/f7_r3_matched.yaml) · [F8 configuration](../../configs/canonical/f8_r3_matched.yaml)
 
-## Test results
+## F7/F8 test results
 
 | Cell | Seed Macro-F1 mean ± sample SD | Ensemble Macro-F1 optimized | Ensemble Macro-F1 at 0.5 | Ensemble Micro-F1 optimized | Ensemble mAP |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -16,7 +18,7 @@
 
 Both intervals contain zero. The test uses 10,000 paired resamples of aligned test rows with RNG seed 42 and a centered two-sided bootstrap p-value. The intervals describe test-row uncertainty conditional on the fitted checkpoints and thresholds. Seed sample SD describes variation across the three fitted seeds. Each ensemble averages aligned probabilities and fits thresholds on its averaged validation probabilities before applying them to test. mAP uses continuous probabilities across the 28 ordered labels. The historical A3 ensemble score of 0.6329 belongs to a separate execution. [Per-seed test scores](evidence/per_seed_results.csv) · [Seed and ensemble summary](evidence/matched_results.csv) · [Validation and test ensemble metrics](evidence/ensemble_metrics.json) · [Paired results](evidence/paired_tests.csv) · [Bootstrap method](evidence/bootstrap_manifest.json)
 
-The integrated evaluation now covers 12 runs across C0, C1, F7 and F8. The F8–F7 estimates and raw p-values above match the four-cell replay. The Holm-adjusted p-values across the four planned tests are 0.637736 for optimized Macro-F1 and 0.211179 for mAP in the F8–F7 contrast. The integrated report records both contrasts and the limits on C0/C1 checkpoint and wrapper provenance. [Four-cell results and replay](FOUR_CELL.md)
+The canonical four-cell evaluation retains the F7–F8 pair above and uses all six C0/C1 runs from the November 27 P02 rerun. Ensemble Macro-F1 is 0.628078 for C0 and 0.626445 for C1. The Holm-adjusted p-values for F8–F7 are 1.000000 for optimized Macro-F1 and 0.211179 for mAP in the updated four-test family. The P04 analysis has four independently replayed exploratory subgroup contrasts. [Canonical four-cell results and replay](FOUR_CELL.md) · [Full-precision manuscript values](evidence/four_cell/manuscript_metrics.json)
 
 ## Run provenance and access
 
@@ -40,3 +42,11 @@ python scripts/r3_evaluate.py --reference-packet $packet --cell F7 @f7 --cell F8
 ```
 
 Compare the per-seed, matched and paired tables to the checked-in evidence. The provenance lists original output hashes, including the stored draw array and ensemble arrays. `checksums.json` covers the portable evidence files with LF line endings. [Evaluator](../../scripts/r3_evaluate.py) · [CPU regression and dependencies](REVIEW_VALIDATION.md)
+
+## Lead review and evidence index
+
+- **A. Status and decisions** are in the [final checklist](FINAL_HANDOFF_CHECKLIST.md). This update follows the merge of PR #1 at a56eacb07d8cf79c1f4d86a9bdfed03124769ac1. Use the canonical C0/C1 results below for the manuscript and both reviewer responses.
+- **B–C. Protocol and run inventory** are covered by the [repository audit](REPOSITORY_AUDIT.md), [loss audit](loss_semantics_audit.md), [F7/F8 run provenance](evidence/run_provenance.json), and [canonical four-cell input audit](evidence/four_cell/input_audit.json).
+- **D–E. Results and paired inference** are in the [four-cell report](FOUR_CELL.md). Separate historical, canonical full-test and exploratory subgroup values are linked from that report.
+- **F. Executions and failures** are in the [command ledger](evidence/four_cell/reconciliation_commands.json). Historical F7/F8 training logs and status are indexed by the [run provenance](evidence/run_provenance.json).
+- **G–I. Reviewer responses, manuscript caveats, and final decisions** are in the [consistency audit](manuscript_consistency_audit.md) and [final checklist](FINAL_HANDOFF_CHECKLIST.md).

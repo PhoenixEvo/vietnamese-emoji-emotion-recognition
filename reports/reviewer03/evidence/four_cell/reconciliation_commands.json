@@ -1,0 +1,109 @@
+{
+  "scope": "Actual local offline CPU CLI run. Original audit records and stdout/stderr are in the workstation artifacts.",
+  "source_sha256": {
+    "scripts/r3_four_cell.py": "f18100f85e985ee0280b6462161da90ae9780a76009292c8f6346ee1128ff78d",
+    "scripts/r3_verify_four_cell.py": "6754a1e7c72e3d9216db6186b855c8cba3cc683cf15a4326467638b421ef93f8",
+    "scripts/r3_verify_p04.py": "beaed2204a71ef49325bb67340e48f3bb706ed5813868fb704a0406e1b2e358b",
+    "scripts/r3_evaluate.py": "dc471c4a96dd06d6d1745ec68b6c3ca39353cb2db0c69c415fa6c5866d99e92e"
+  },
+  "steps": {
+    "replay": {
+      "exit_code": 1,
+      "argv": [
+        "python",
+        "scripts/r3_four_cell.py",
+        "--reference-packet",
+        "../Reviewer03_C0_C1_seed42_20261127",
+        "--canonical-p02",
+        "../P02_R3_discrepancy_evidence_20261202",
+        "--output-dir",
+        "artifacts/reviewer03/R3_FINAL_RECONCILE/replay"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "efc7f5261c7d75af84c9ed9433ba06ed3b45a90720dd93b89497fdcd25f00ea9"
+    },
+    "canonical_replay": {
+      "argv": [
+        "python",
+        "scripts/r3_four_cell.py",
+        "--reference-packet",
+        "../Reviewer03_C0_C1_seed42_20261127",
+        "--canonical-p02",
+        "../P02_R3_discrepancy_evidence_20261202",
+        "--output-dir",
+        "artifacts/reviewer03/R3_FINAL_RECONCILE/canonical_replay"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "159db107d60b70ebc1d300b6100a55d44121aa3461804e78023ebb7094b7a1ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify": {
+      "exit_code": 1,
+      "argv": [
+        "python",
+        "scripts/r3_verify_four_cell.py",
+        "artifacts/reviewer03/R3_FINAL_RECONCILE/canonical_replay",
+        "--canonical-p02",
+        "../P02_R3_discrepancy_evidence_20261202"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1d6260ab428c4942f06c3659053e869812b7d888a043890239951e7fee27fc91"
+    },
+    "verify_final": {
+      "argv": [
+        "python",
+        "scripts/r3_verify_four_cell.py",
+        "artifacts/reviewer03/R3_FINAL_RECONCILE/canonical_replay",
+        "--canonical-p02",
+        "../P02_R3_discrepancy_evidence_20261202"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "599c57ef088bd59199630490c10967e325613d63c50a0291695355b45fd5e82f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "p04": {
+      "argv": [
+        "python",
+        "scripts/r3_verify_p04.py",
+        "--replay",
+        "artifacts/reviewer03/R3_FINAL_RECONCILE/canonical_replay",
+        "--p02",
+        "../P02_R3_discrepancy_evidence_20261202",
+        "--p04",
+        "../P04_Reviewer03_tables_20261202"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "5d0b9bac955e39591e3949d37e128e1e04e0df1542b2899547fd34f71fe5d22a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "failed_probe_notes": {
+    "replay": "Source handoff encodes label order as a numeric-key mapping and includes full ordered IDs in each split. Final adapter checks this representation directly against the frozen reference.",
+    "verify": "Producer publishes int8 targets; R3 emits uint8. Final verifier checks binary values exactly and allows only this integer serialization difference."
+  },
+  "regression": {
+    "argv": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests_passed": 28,
+    "log_sha256": "a282749fc44d143fee4c13a5dc61deb77b806bf6cb009a611950109a9dc1a87a",
+    "legacy_optional_checkpoint_assertions": "Fixture-gated and skipped where original checkpoints absent."
+  },
+  "manuscript_export_cross_check": {
+    "method": "R3 independently checked canonical displayed statistical values in the 2 December workspace export; manuscript agent's separate final 13-page export is recorded by hash below.",
+    "verification_script": "artifacts/reviewer03/R3_FINAL_RECONCILE/check_manuscript_readonly.py",
+    "verification_script_sha256": "587cbe27cf6aa9f97f371fe20ea3d655e8bccb11f6fd34586652e638dff9e062",
+    "verification_stdout_sha256": "8884f8ce38e96233599a63df3e2447cb5d22a9a284e0452d75aed399b2c501e1",
+    "final_export_hashes": {
+      "EmoViS_Reviewer3_revised.pdf": "e6fa51c58ac3516ba34522415bd28ec0e38eb14a5ad9dc56ec7e5dcf2e07f1eb",
+      "Reviewer3_response.md": "6127d2ec1df58934963bea40121a01e45e90dea50c7249964a074237442aaa9b"
+    }
+  }
+}

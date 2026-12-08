@@ -98,8 +98,6 @@ def history(path, cell, seed, metadata, config, metrics, log):
 
 
 def new_run(path, cell, seed, data, directory, seed42_packet):
-    archive = directory.with_suffix(".zip")
-    z = zip_check(archive, directory)
     checksums, missing = check_package(path, {"checksums.json"})
     metadata = READ(path / "metadata.json")
     contract = READ(path / "contract.json")
@@ -190,13 +188,96 @@ def new_run(path, cell, seed, data, directory, seed42_packet):
                     checksums_sha256=FILE_HASH(path / "checksums.json"), actual_contract_sha256=digest,
                     execution_receipt_sha256=FILE_HASH(receipt_path),
                     checkpoint_evidence="producer hash and logged reload; local binary absent" if missing else "local checksum")
-    audit = dict(**identity, zip=z, archive=archive.name,
+    audit = dict(**identity,
                  verified_fields=sorted(common_fields), raw_contract_sha256=checksums["contract.json"],
                  wrapper_sha256=receipt["script_sha256"], logging_helper_sha256=contract["bundle_files"]["p02_logging.py"],
                  resolved_config_sha256=checksums["config.json"], pip_freeze_sha256=checksums["pip_freeze.txt"],
                  history=history_summary, thresholds_refit="EXACT", scores=scores,
                  checkpoint_binary_present=not bool(missing), execution_receipt_scope="command status and stdout only")
     return ev.SeedRun(path, seed, identity, probs, scores), audit
+
+
+def verify_files(root, entries):
+    missing = []
+    for name, digest in entries.items():
+        relative = PurePosixPath(name)
+        CHECK(ev.valid_sha(digest) and relative.parts and not relative.is_absolute()
+              and ".." not in relative.parts and chr(92) not in name and ":" not in name,
+              f"Invalid checksum entry: {name}")
+        path = root / relative
+        if path.is_file():
+            CHECK(FILE_HASH(path) == digest, f"Packet member hash differs: {name}")
+        else:
+            missing.append(name)
+    return sorted(missing)
+
+
+def canonical_packet(packet, data):
+    inventory = packet / "input_sha256.json"
+    entries = READ(inventory)
+    CHECK(not verify_files(packet, entries), "Incomplete P02 delivery")
+    canonical = packet / "canonical"
+    contract = READ(canonical / "prepared/contract.json")
+    manifest = canonical / "result_manifest.json"
+    provider = READ(manifest)["files"]
+    omitted = verify_files(canonical, provider)
+    verification = READ(canonical / "evaluation/handoff_manifest.json")
+    runs = {f"R1V2-p02-rerun-20261127-{cell}-s{seed}": (cell, seed)
+            for cell in ("C0", "C1") for seed in SEEDS}
+    allowed_absent = {f"downloads/{rid}/runs/{cell}/seed_{seed}/{CHECKPOINT}"
+                      for rid, (cell, seed) in runs.items()}
+    allowed_absent |= {"input_manifest.json", "frozen_source/kaggle_runner.py",
+                       "frozen_source/p02_logging.py", "frozen_source/run_decisive_ablations.py"}
+    CHECK(all(name in allowed_absent
+              or re.fullmatch(r"logging_smoke_[0-9TZ]+/(epoch_history[.]jsonl|train[.]log)", name)
+              for name in omitted), "Unexpected missing P02 result files")
+    CHECK(ev.json_hash(contract) == KNOWN_CONTRACT
+          and READ(canonical / "parent_contract.json") == data.contract
+          and verification["contract_sha256"] == KNOWN_CONTRACT
+          and verification["source_commit"] == data.contract["source_commit"]
+          and verification["model_revision"] == data.model_revision
+          and set(verification["data"]) == set(data.ids)
+          and all(verification["data"][split] == {**data.contract["data"][split], "ids": ids}
+                  for split, ids in data.ids.items())
+          and verification["label_order"] == {str(i): label for i, label in enumerate(ev.common.EMOTION_LABELS)}
+          and set(verification["run_verifications"]) == set(runs)
+          and not verify_files(canonical / "evaluation", verification["files"]),
+          "P02 reference, label order or ensemble handoff mismatch")
+    preflight = READ(canonical / "preflight.json")
+    state = READ(canonical / "state.json")
+    CHECK(preflight["status"] == "PASS" and preflight["contract_sha256"] == KNOWN_CONTRACT
+          and preflight["runtime"] == data.runtime and preflight["source_data_config_model_hashes"] == "PASS"
+          and state["p0_02"] == "COMPLETE" and state["contract_sha256"] == KNOWN_CONTRACT
+          and len(state["jobs"]) == 6
+          and {job["run_id"]: (job["config"], job["seed"]) for job in state["jobs"]} == runs
+          and all(job["status"] == "VERIFIED" for job in state["jobs"]),
+          "P02 campaign state or preflight mismatch")
+    return canonical, verification, dict(input_manifest_sha256=FILE_HASH(inventory),
+        delivered_files_checked=len(entries), producer_manifest_sha256=FILE_HASH(manifest),
+        producer_files_checked=len(provider) - len(omitted), producer_files_absent=omitted)
+
+
+def canonical_run(canonical, verification, cell, seed, data, reference):
+    run_id = f"R1V2-p02-rerun-20261127-{cell}-s{seed}"
+    directory = canonical / "downloads" / run_id
+    path = directory / "runs" / cell / f"seed_{seed}"
+    run, audit = new_run(path, cell, seed, data, directory, reference)
+    verified_file = canonical / "verified" / f"{run_id}.json"
+    receipt = READ(verified_file)
+    CHECK(FILE_HASH(verified_file) == verification["run_verifications"][run_id]
+          and receipt["run_id"] == run_id and receipt["status"] == "VERIFIED"
+          and receipt["contract_sha256"] == KNOWN_CONTRACT and receipt["protocol_version"] == 2
+          and receipt["checksums_sha256"] == run.identity["checksums_sha256"]
+          and receipt["best_epoch"] == audit["history"]["best_epoch"]
+          and all(receipt["metrics"][split] == READ(path / "metrics.json")[split] for split in ("val", "test")),
+          f"{run_id}: producer verification receipt mismatch")
+    CHECK(all(receipt[key] == "PASS" for key in
+              ("checkpoint", "epoch_history", "ordered_ids", "targets", "validation_thresholds")),
+          f"{run_id}: incomplete producer verification")
+    audit["verification_receipt_sha256"] = FILE_HASH(verified_file)
+    audit["checkpoint_evidence"] = ("local checksum and producer verification" if audit["checkpoint_binary_present"]
+                                    else "producer checkpoint verification, expected SHA-256 and logged reload; binary absent")
+    return run, audit
 
 
 def old_r1(path, cell, data):
@@ -219,8 +300,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference-packet", type=Path, required=True,
                         help="Frozen R1 seed-42 packet")
-    parser.add_argument("--r1-p02-packet", type=Path, required=True,
-                        help="Original R1 seed 1 and 7 ZIPs and extracted sibling folders")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--canonical-p02", type=Path, help="December 2 P02 discrepancy delivery root")
+    source.add_argument("--r1-p02-packet", type=Path,
+                        help="Legacy mixed-campaign replay only: original R1 seed 1 and 7 ZIPs")
     parser.add_argument("--r3-bundles", type=Path,
                         help="Directory containing six bundles as F7/{42,1,7} and F8/{42,1,7}. "
                              "Defaults to the archived worktree paths in run_provenance.json.")
@@ -231,6 +314,7 @@ def main():
     workspace = options.output_dir
     workspace.mkdir(parents=True, exist_ok=False)
     data = ev.load_canonical(options.reference_packet, options.data_dir)
+    packet = canonical_packet(options.canonical_p02, data) if options.canonical_p02 else None
     r3_registry = READ(ROOT / "reports/reviewer03/evidence/run_provenance.json")["runs"]
     checks = {}
     run_paths = {}
@@ -239,13 +323,20 @@ def main():
         run_paths[cell] = []
         for seed in SEEDS:
             if cell in {"C0", "C1"}:
-                if seed == 42:
+                if packet:
+                    canonical, verification, _ = packet
+                    run, audit = canonical_run(canonical, verification, cell, seed, data, options.reference_packet)
+                    path = run.path
+                elif seed == 42:
                     path = options.reference_packet / f"{cell}_seed42"
                     run, audit = old_r1(path, cell, data)
                 else:
                     directory = options.r1_p02_packet / f"{cell}_seed_{seed}"
                     path = directory / "runs" / cell / f"seed_{seed}"
+                    archive = directory.with_suffix(".zip")
+                    archive_record = zip_check(archive, directory)
                     run, audit = new_run(path, cell, seed, data, directory, options.reference_packet)
+                    audit.update(zip=archive_record, archive=archive.name)
             else:
                 row, = [row for row in r3_registry if row["cell"] == cell and row["seed"] == seed]
                 if options.r3_bundles:
@@ -265,8 +356,10 @@ def main():
     CHECK(all(checks[f"{cell}/{seed}"]["source_commit"] == data.contract["source_commit"]
               for seed in SEEDS for cell in CELLS), "Mixed source commit")
     ev.save_json(workspace / "input_audit.json", dict(status="PASS", runs=checks, parent_contract=data.reference_hash,
-        new_contract=KNOWN_CONTRACT, admission_policy="P02 admitted by equal validated scientific fields and checks, "
-        "preserving actual hashes; checkpoint claim documented as producer evidence only.",
+        campaign_scope="canonical_p02" if packet else "legacy_mixed_campaign_superseded",
+        packet_hashes=packet[2] if packet else None, new_contract=KNOWN_CONTRACT,
+        admission_policy="P02 admitted by equal validated scientific fields and checks, preserving actual hashes. "
+        "Canonical mode uses six P02 reruns; legacy mode is historical only.",
         wrapper_source_available=False, logging_helper_source_available=False,
         new_wrapper_behavior_limit="Wrapper and logging-helper source are absent from the packet, so logging-only source changes "
         "cannot be independently checked. The shared training implementation hash, resources, resolved recipe, "
