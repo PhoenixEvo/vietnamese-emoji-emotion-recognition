@@ -1,0 +1,423 @@
+{
+  "full_test_r3": {
+    "draws": 10000,
+    "holm_family": "C1-C0 and F8-F7 crossed with tuned Macro-F1 and macro mAP; four hypotheses",
+    "results": [
+      {
+        "bootstrap_mean": -0.0015803915400183408,
+        "ci_high": 0.006138345304279005,
+        "ci_low": -0.00940355304024416,
+        "contrast": "C1-C0",
+        "metric": "mf1_opt",
+        "p_holm": 1.0,
+        "p_raw": 0.6823317668233176,
+        "point_delta": -0.0016325923941755693
+      },
+      {
+        "bootstrap_mean": 0.0035689421520898102,
+        "ci_high": 0.00856034685451605,
+        "ci_low": -0.0014639438602124908,
+        "contrast": "C1-C0",
+        "metric": "map",
+        "p_holm": 0.46795320467953205,
+        "p_raw": 0.15598440155984403,
+        "point_delta": 0.0036170315082406646
+      },
+      {
+        "bootstrap_mean": 0.002249253130651627,
+        "ci_high": 0.011280303642166437,
+        "ci_low": -0.0065196585728508165,
+        "contrast": "F8-F7",
+        "metric": "mf1_opt",
+        "p_holm": 1.0,
+        "p_raw": 0.6223377662233777,
+        "point_delta": 0.00227872635701587
+      },
+      {
+        "bootstrap_mean": -0.005783923220670503,
+        "ci_high": 0.00019415150805805374,
+        "ci_low": -0.011716594183179704,
+        "contrast": "F8-F7",
+        "metric": "map",
+        "p_holm": 0.2111788821117888,
+        "p_raw": 0.0527947205279472,
+        "point_delta": -0.005870893750448247
+      }
+    ],
+    "rng": "numpy.random.default_rng(42)"
+  },
+  "historical_ensembles": {
+    "historical_c3": {
+      "map": 0.6878154928036758,
+      "mf1_fix": 0.6308842100354878,
+      "mf1_opt": 0.6329413412542984,
+      "micro_f1": 0.648575968707982
+    },
+    "verified_4a_a3": {
+      "map": 0.6875074291616193,
+      "mf1_fix": 0.6104658709054178,
+      "mf1_opt": 0.636836763908964,
+      "micro_f1": 0.6518554101116849
+    }
+  },
+  "matched_ensembles_test": {
+    "C0": {
+      "map": 0.6690249024841669,
+      "mf1_fix": 0.6285533186435791,
+      "mf1_opt": 0.6280775149385854,
+      "micro_f1": 0.6394242498170285,
+      "seed_mean_mf1_opt": 0.6203121733914422,
+      "seed_sample_sd_mf1_opt": 0.0032469302286215287
+    },
+    "C1": {
+      "map": 0.6726419339924076,
+      "mf1_fix": 0.6239532280852773,
+      "mf1_opt": 0.6264449225444099,
+      "micro_f1": 0.6402116402116402,
+      "seed_mean_mf1_opt": 0.6194012576753215,
+      "seed_sample_sd_mf1_opt": 0.0034364182243907687
+    },
+    "F7": {
+      "map": 0.6726766490513857,
+      "mf1_fix": 0.6174813192374954,
+      "mf1_opt": 0.6248173279308361,
+      "micro_f1": 0.6401566132387129,
+      "seed_mean_mf1_opt": 0.606390058459664,
+      "seed_sample_sd_mf1_opt": 0.00468681902494798
+    },
+    "F8": {
+      "map": 0.6668057553009373,
+      "mf1_fix": 0.6167774473611923,
+      "mf1_opt": 0.627096054287852,
+      "micro_f1": 0.6371594131426458,
+      "seed_mean_mf1_opt": 0.6166062984482102,
+      "seed_sample_sd_mf1_opt": 0.0058895906977824534
+    }
+  },
+  "matched_per_seed_test": [
+    {
+      "cell": "C0",
+      "map": 0.6540406095609285,
+      "mf1_fix": 0.6230461481942582,
+      "mf1_opt": 0.6232298304480687,
+      "micro_f1": 0.6359536867763559,
+      "run_id": "R1V2-p02-rerun-20261127-C0-s42",
+      "seed": 42
+    },
+    {
+      "cell": "C0",
+      "map": 0.6531398431168817,
+      "mf1_fix": 0.6120696937212583,
+      "mf1_opt": 0.6168142240024455,
+      "micro_f1": 0.6302350554826393,
+      "run_id": "R1V2-p02-rerun-20261127-C0-s1",
+      "seed": 1
+    },
+    {
+      "cell": "C0",
+      "map": 0.648844745774554,
+      "mf1_fix": 0.6193878598980476,
+      "mf1_opt": 0.6208924657238123,
+      "micro_f1": 0.6312642028465495,
+      "run_id": "R1V2-p02-rerun-20261127-C0-s7",
+      "seed": 7
+    },
+    {
+      "cell": "C1",
+      "map": 0.6559025776568366,
+      "mf1_fix": 0.6189880025054662,
+      "mf1_opt": 0.6170035616175189,
+      "micro_f1": 0.6304661220567035,
+      "run_id": "R1V2-p02-rerun-20261127-C1-s42",
+      "seed": 42
+    },
+    {
+      "cell": "C1",
+      "map": 0.6557245002884274,
+      "mf1_fix": 0.6130852782270789,
+      "mf1_opt": 0.6178619931382894,
+      "micro_f1": 0.6277177213652375,
+      "run_id": "R1V2-p02-rerun-20261127-C1-s1",
+      "seed": 1
+    },
+    {
+      "cell": "C1",
+      "map": 0.6586846718119146,
+      "mf1_fix": 0.618086893019823,
+      "mf1_opt": 0.6233382182701565,
+      "micro_f1": 0.6346704871060171,
+      "run_id": "R1V2-p02-rerun-20261127-C1-s7",
+      "seed": 7
+    },
+    {
+      "cell": "F7",
+      "map": 0.6549883530234263,
+      "mf1_fix": 0.5893540402049726,
+      "mf1_opt": 0.6115602808451774,
+      "micro_f1": 0.623175751528003,
+      "run_id": "R3-F7-S42-A01",
+      "seed": 42
+    },
+    {
+      "cell": "F7",
+      "map": 0.6383266979476039,
+      "mf1_fix": 0.591153284181278,
+      "mf1_opt": 0.6051898201621099,
+      "micro_f1": 0.6190056639395847,
+      "run_id": "R3-F7-S1-A01",
+      "seed": 1
+    },
+    {
+      "cell": "F7",
+      "map": 0.6436837983412345,
+      "mf1_fix": 0.595940990479443,
+      "mf1_opt": 0.6024200743717049,
+      "micro_f1": 0.6156570127734918,
+      "run_id": "R3-F7-S7-A01",
+      "seed": 7
+    },
+    {
+      "cell": "F8",
+      "map": 0.6416917868252244,
+      "mf1_fix": 0.5996655422424727,
+      "mf1_opt": 0.612027075652426,
+      "micro_f1": 0.6224762831427877,
+      "run_id": "R3-F8-S42-A01",
+      "seed": 42
+    },
+    {
+      "cell": "F8",
+      "map": 0.6485572691369871,
+      "mf1_fix": 0.6019594393083005,
+      "mf1_opt": 0.6145415651735562,
+      "micro_f1": 0.6281875855205872,
+      "run_id": "R3-F8-S1-A01",
+      "seed": 1
+    },
+    {
+      "cell": "F8",
+      "map": 0.6477173812628092,
+      "mf1_fix": 0.5994826177505216,
+      "mf1_opt": 0.6232502545186488,
+      "micro_f1": 0.6288945025863106,
+      "run_id": "R3-F8-S7-A01",
+      "seed": 7
+    }
+  ],
+  "schema_version": "1.0",
+  "source_status": "canonical_as_of_2026-12-02",
+  "splits": {
+    "test": {
+      "codepoint_emoji_comments": 529,
+      "codepoint_emoji_pct": 25.592646347363328,
+      "comments": 2067,
+      "labels_per_comment": 1.90711175616836,
+      "positives": 3942,
+      "unicode_emoji_comments": 536,
+      "unicode_emoji_pct": 25.931301402999516
+    },
+    "train": {
+      "codepoint_emoji_comments": 4054,
+      "codepoint_emoji_pct": 24.52362228540318,
+      "comments": 16531,
+      "labels_per_comment": 1.908233016756397,
+      "positives": 31545,
+      "unicode_emoji_comments": 4109,
+      "unicode_emoji_pct": 24.85633053051842
+    },
+    "val": {
+      "codepoint_emoji_comments": 499,
+      "codepoint_emoji_pct": 24.15295256534366,
+      "comments": 2066,
+      "labels_per_comment": 1.915779283639884,
+      "positives": 3958,
+      "unicode_emoji_comments": 508,
+      "unicode_emoji_pct": 24.588576960309776
+    }
+  },
+  "subgroup_r1_p04": {
+    "draws": 10000,
+    "multiplicity": "Exploratory raw p only; no pooled Holm and no interaction test.",
+    "results": [
+      {
+        "baseline": "C0",
+        "baseline_macro_f1": 0.6134544339791242,
+        "ci_95_high": 0.031717467238622406,
+        "ci_95_low": -0.009965679141441879,
+        "delta": 0.01115605589704205,
+        "group": "emoji_present_unicode",
+        "n": 536,
+        "p_raw": 0.28877112288771123,
+        "treatment": "C1",
+        "treatment_macro_f1": 0.6246104898761663,
+        "version": "rerun_20261127"
+      },
+      {
+        "baseline": "C0",
+        "baseline_macro_f1": 0.622896922638095,
+        "ci_95_high": 0.005473181036408538,
+        "ci_95_low": -0.012512950362627603,
+        "delta": -0.0034712068549032082,
+        "group": "emoji_absent_unicode",
+        "n": 1531,
+        "p_raw": 0.4450554944505549,
+        "treatment": "C1",
+        "treatment_macro_f1": 0.6194257157831918,
+        "version": "rerun_20261127"
+      },
+      {
+        "baseline": "F7",
+        "baseline_macro_f1": 0.605971557472541,
+        "ci_95_high": 0.022483550969543256,
+        "ci_95_low": -0.011816499606327812,
+        "delta": 0.005597779967256078,
+        "group": "emoji_present_unicode",
+        "n": 536,
+        "p_raw": 0.5301469853014699,
+        "treatment": "F8",
+        "treatment_macro_f1": 0.611569337439797,
+        "version": "F7_F8_received_20261130"
+      },
+      {
+        "baseline": "F7",
+        "baseline_macro_f1": 0.620674819237297,
+        "ci_95_high": 0.012605990718669751,
+        "ci_95_low": -0.009537089455773543,
+        "delta": 0.0014080475080453514,
+        "group": "emoji_absent_unicode",
+        "n": 1531,
+        "p_raw": 0.7977202279772023,
+        "treatment": "F8",
+        "treatment_macro_f1": 0.6220828667453423,
+        "version": "F7_F8_received_20261130"
+      }
+    ],
+    "rng": "numpy.random.RandomState(42)"
+  },
+  "subgroup_support": {
+    "emoji_absent_unicode": {
+      "label_positives": {
+        "admiration": 82,
+        "amusement": 214,
+        "anger": 164,
+        "annoyance": 291,
+        "approval": 80,
+        "caring": 115,
+        "confusion": 67,
+        "curiosity": 92,
+        "desire": 56,
+        "disappointment": 151,
+        "disapproval": 92,
+        "disgust": 114,
+        "embarrassment": 59,
+        "excitement": 68,
+        "fear": 76,
+        "gratitude": 77,
+        "grief": 60,
+        "joy": 136,
+        "love": 75,
+        "nervousness": 73,
+        "neutral": 108,
+        "optimism": 106,
+        "pride": 53,
+        "realization": 77,
+        "relief": 38,
+        "remorse": 60,
+        "sadness": 237,
+        "surprise": 66
+      },
+      "n": 1531
+    },
+    "emoji_present_unicode": {
+      "label_positives": {
+        "admiration": 19,
+        "amusement": 160,
+        "anger": 25,
+        "annoyance": 52,
+        "approval": 35,
+        "caring": 35,
+        "confusion": 17,
+        "curiosity": 8,
+        "desire": 24,
+        "disappointment": 46,
+        "disapproval": 20,
+        "disgust": 27,
+        "embarrassment": 48,
+        "excitement": 30,
+        "fear": 22,
+        "gratitude": 31,
+        "grief": 26,
+        "joy": 68,
+        "love": 68,
+        "nervousness": 23,
+        "neutral": 8,
+        "optimism": 36,
+        "pride": 33,
+        "realization": 18,
+        "relief": 22,
+        "remorse": 27,
+        "sadness": 108,
+        "surprise": 19
+      },
+      "n": 536
+    }
+  },
+  "supplementary_c4_losses_seed42": [
+    {
+      "display_name": "BCE (unweighted)",
+      "loss_key": "BCE",
+      "test_mf1_0_5": 0.608361442949546,
+      "test_mf1_opt": 0.6096493731023028,
+      "test_weak8_mf1": 0.4869829433938365,
+      "val_mf1_opt": 0.6304565200861939
+    },
+    {
+      "display_name": "Weighted BCE",
+      "loss_key": "WeightedBCE",
+      "test_mf1_0_5": 0.6150607786610811,
+      "test_mf1_opt": 0.6168198946900302,
+      "test_weak8_mf1": 0.48822337682426437,
+      "val_mf1_opt": 0.643481988300782
+    },
+    {
+      "display_name": "Focal loss",
+      "loss_key": "FocalLoss",
+      "test_mf1_0_5": 0.5892910024782613,
+      "test_mf1_opt": 0.6165074489468998,
+      "test_weak8_mf1": 0.5058746545637518,
+      "val_mf1_opt": 0.6349375725063438
+    },
+    {
+      "display_name": "LDAM+DRW",
+      "loss_key": "LDAM",
+      "test_mf1_0_5": 0.6005966792460697,
+      "test_mf1_opt": 0.614744610333554,
+      "test_weak8_mf1": 0.4970967641676869,
+      "val_mf1_opt": 0.6294529786987867
+    },
+    {
+      "display_name": "Distribution-balanced",
+      "loss_key": "DBLoss",
+      "test_mf1_0_5": 0.5784383344656193,
+      "test_mf1_opt": 0.613129339237925,
+      "test_weak8_mf1": 0.5104593239450994,
+      "val_mf1_opt": 0.6272086005635004
+    },
+    {
+      "display_name": "ZLPR",
+      "loss_key": "ZLPR",
+      "test_mf1_0_5": 0.6179457942731893,
+      "test_mf1_opt": 0.6142785944455388,
+      "test_weak8_mf1": 0.48751189247862475,
+      "val_mf1_opt": 0.6350105624777879
+    },
+    {
+      "display_name": "ASL (4A-A2 seed 42)",
+      "loss_key": "ASL_Reference",
+      "test_mf1_0_5": 0.5871852074293884,
+      "test_mf1_opt": 0.6164554661045095,
+      "test_weak8_mf1": 0.504688462630184,
+      "val_mf1_opt": 0.636941180845347
+    }
+  ]
+}

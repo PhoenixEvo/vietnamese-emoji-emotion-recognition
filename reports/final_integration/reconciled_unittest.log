@@ -1,0 +1,77 @@
+test_both_rows_package_and_verify_offline_and_reject_wrong_receipts (test_r3_staging.StagingTests.test_both_rows_package_and_verify_offline_and_reject_wrong_receipts) ... skipped 'Requires frozen R1 shared_contract.json (SHA-256 935e845b...)'
+test_mount_uses_only_exact_lf_equivalent_content_from_named_dataset (test_r3_staging.StagingTests.test_mount_uses_only_exact_lf_equivalent_content_from_named_dataset) ... ok
+test_earliest_tie_wins_and_both_splits_come_from_reloaded_best (test_r3_training.FitTests.test_earliest_tie_wins_and_both_splits_come_from_reloaded_best) ... ok
+test_cpu_train_export_validate_and_evaluate_both_cells_and_all_seeds (test_r3_training.PipelineTests.test_cpu_train_export_validate_and_evaluate_both_cells_and_all_seeds) ... device=cpu optimizer=AdamW lr=5e-05 weight_decay=0.01 warmup_steps=1 total_steps=12
+epoch=1 loss=0.26805449 val_mf1_0.5=0.24285714 best_epoch=1 decision=best
+epoch=2 loss=0.26431221 val_mf1_0.5=0.24285714 best_epoch=1 decision=continue
+epoch=3 loss=0.26451072 val_mf1_0.5=0.23928571 best_epoch=1 decision=continue
+epoch=4 loss=0.26589674 val_mf1_0.5=0.23928571 best_epoch=1 decision=early_stop
+reloaded_best_epoch=1 val_mf1_0.5=0.24285714
+exported run=R3-F7-S42-A01 status=CPU_DIAGNOSTIC
+device=cpu optimizer=AdamW lr=5e-05 weight_decay=0.01 warmup_steps=1 total_steps=12
+epoch=1 loss=0.26446107 val_mf1_0.5=0.30000000 best_epoch=1 decision=best
+epoch=2 loss=0.26942247 val_mf1_0.5=0.30000000 best_epoch=1 decision=continue
+epoch=3 loss=0.26576984 val_mf1_0.5=0.30000000 best_epoch=1 decision=continue
+epoch=4 loss=0.26815537 val_mf1_0.5=0.30000000 best_epoch=1 decision=early_stop
+reloaded_best_epoch=1 val_mf1_0.5=0.30000000
+exported run=R3-F7-S1-A01 status=CPU_DIAGNOSTIC
+device=cpu optimizer=AdamW lr=5e-05 weight_decay=0.01 warmup_steps=1 total_steps=12
+epoch=1 loss=0.27301779 val_mf1_0.5=0.23928571 best_epoch=1 decision=best
+epoch=2 loss=0.28188688 val_mf1_0.5=0.23928571 best_epoch=1 decision=continue
+epoch=3 loss=0.26647475 val_mf1_0.5=0.23928571 best_epoch=1 decision=continue
+epoch=4 loss=0.27319676 val_mf1_0.5=0.22500000 best_epoch=1 decision=early_stop
+reloaded_best_epoch=1 val_mf1_0.5=0.23928571
+exported run=R3-F7-S7-A01 status=CPU_DIAGNOSTIC
+device=cpu optimizer=AdamW lr=5e-05 weight_decay=0.01 warmup_steps=1 total_steps=12
+epoch=1 loss=0.26084581 val_mf1_0.5=0.23214286 best_epoch=1 decision=best
+epoch=2 loss=0.25996152 val_mf1_0.5=0.23571429 best_epoch=2 decision=best
+epoch=3 loss=0.25980306 val_mf1_0.5=0.23571429 best_epoch=2 decision=continue
+epoch=4 loss=0.26136136 val_mf1_0.5=0.23571429 best_epoch=2 decision=continue
+epoch=5 loss=0.25935400 val_mf1_0.5=0.23571429 best_epoch=2 decision=early_stop
+reloaded_best_epoch=2 val_mf1_0.5=0.23571429
+exported run=R3-F8-S42-A01 status=CPU_DIAGNOSTIC
+device=cpu optimizer=AdamW lr=5e-05 weight_decay=0.01 warmup_steps=1 total_steps=12
+epoch=1 loss=0.25132596 val_mf1_0.5=0.27500000 best_epoch=1 decision=best
+epoch=2 loss=0.25347084 val_mf1_0.5=0.27500000 best_epoch=1 decision=continue
+epoch=3 loss=0.25038511 val_mf1_0.5=0.27500000 best_epoch=1 decision=continue
+epoch=4 loss=0.25078836 val_mf1_0.5=0.27500000 best_epoch=1 decision=early_stop
+reloaded_best_epoch=1 val_mf1_0.5=0.27500000
+exported run=R3-F8-S1-A01 status=CPU_DIAGNOSTIC
+device=cpu optimizer=AdamW lr=5e-05 weight_decay=0.01 warmup_steps=1 total_steps=12
+epoch=1 loss=0.25051859 val_mf1_0.5=0.29642857 best_epoch=1 decision=best
+epoch=2 loss=0.25173539 val_mf1_0.5=0.29642857 best_epoch=1 decision=continue
+epoch=3 loss=0.25193864 val_mf1_0.5=0.29642857 best_epoch=1 decision=continue
+epoch=4 loss=0.24970600 val_mf1_0.5=0.29642857 best_epoch=1 decision=early_stop
+reloaded_best_epoch=1 val_mf1_0.5=0.29642857
+exported run=R3-F8-S7-A01 status=CPU_DIAGNOSTIC
+Evaluation complete: C:\Users\Admin\AppData\Local\Temp\tmpv5dqnxze\fixture\evaluation\evaluation_status.json
+ok
+test_loss_value_gradient_and_negative_only_for_both_cells (test_r3_training.RecipeTests.test_loss_value_gradient_and_negative_only_for_both_cells) ... ok
+test_no_emoji_and_oov_pooling_in_r1_head_path (test_r3_training.RecipeTests.test_no_emoji_and_oov_pooling_in_r1_head_path) ... ok
+test_strict_profile_and_r1_config_parity (test_r3_training.RecipeTests.test_strict_profile_and_r1_config_parity) ... ok
+test_exact_r1_thresholds_including_grid_boundary_and_small_support (test_r3_training.StatisticsTests.test_exact_r1_thresholds_including_grid_boundary_and_small_support) ... ok
+test_paired_common_draws_match_sklearn_with_ties_and_absent_classes (test_r3_training.StatisticsTests.test_paired_common_draws_match_sklearn_with_ties_and_absent_classes) ... ok
+test_checkpoint_headers_and_canonical_configs (test_reproducibility.TestArtifactAndThresholdConsistency.test_checkpoint_headers_and_canonical_configs) ... ok
+test_validation_only_threshold_guard_and_exact_refit (test_reproducibility.TestArtifactAndThresholdConsistency.test_validation_only_threshold_guard_and_exact_refit) ... ok
+test_verified_4a_and_historical_c3_bundles_aligned (test_reproducibility.TestArtifactAndThresholdConsistency.test_verified_4a_and_historical_c3_bundles_aligned) ... ok
+test_artifact_registry_and_manifest_complete (test_reproducibility.TestCLISafetyAndRegistry.test_artifact_registry_and_manifest_complete) ... ok
+test_cli_overwrite_protection_and_mixed_architecture_guard (test_reproducibility.TestCLISafetyAndRegistry.test_cli_overwrite_protection_and_mixed_architecture_guard) ... ok
+test_label_dictionary_and_emoji2vec_header (test_reproducibility.TestDataAndLabelIntegrity.test_label_dictionary_and_emoji2vec_header) ... ok
+test_vigoemotions_lf_hashes_counts_and_disjoint_ids (test_reproducibility.TestDataAndLabelIntegrity.test_vigoemotions_lf_hashes_counts_and_disjoint_ids) ... ok
+test_historical_c3_exact_metrics (test_reproducibility.TestMetricAndStatisticalReproduction.test_historical_c3_exact_metrics) ... ok
+test_paired_bootstrap_and_holm_bonferroni_properties (test_reproducibility.TestMetricAndStatisticalReproduction.test_paired_bootstrap_and_holm_bonferroni_properties) ... ok
+test_verified_4a_ensemble_metrics (test_reproducibility.TestMetricAndStatisticalReproduction.test_verified_4a_ensemble_metrics) ... ok
+test_all_cells_valid_unexecuted_python (test_strategy_b_notebook.NotebookChecks.test_all_cells_valid_unexecuted_python) ... ok
+test_default_cannot_train (test_strategy_b_notebook.NotebookChecks.test_default_cannot_train) ... ok
+test_embedded_bundle_hashes_match_actual_sources (test_strategy_b_notebook.NotebookChecks.test_embedded_bundle_hashes_match_actual_sources) ... ok
+test_hand_calculated_macro_all_28_labels (test_strategy_b_notebook.ScientificChecks.test_hand_calculated_macro_all_28_labels) ... ok
+test_holm_four_comparison_family (test_strategy_b_notebook.ScientificChecks.test_holm_four_comparison_family) ... ok
+test_identical_system_bootstrap_is_zero_not_significant (test_strategy_b_notebook.ScientificChecks.test_identical_system_bootstrap_is_zero_not_significant) ... ok
+test_paired_difference_sign_and_reproducibility (test_strategy_b_notebook.ScientificChecks.test_paired_difference_sign_and_reproducibility) ... ok
+test_probability_validation_rejects_invalid_arrays (test_strategy_b_notebook.ScientificChecks.test_probability_validation_rejects_invalid_arrays) ... ok
+test_training_go_and_budget_gates_before_work (test_strategy_b_notebook.ScientificChecks.test_training_go_and_budget_gates_before_work) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 25.327s
+
+OK (skipped=1)

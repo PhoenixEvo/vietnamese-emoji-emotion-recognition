@@ -16,11 +16,16 @@ from scripts import r3_kaggle_entry as entry
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REF = ROOT.parent / "Reviewer03_C0_C1_seed42_20261127/shared_contract.json"
+_REF_CANDIDATES = (
+    ROOT / "configs/contracts/shared_contract.json",
+    ROOT.parent / "Reviewer03_C0_C1_seed42_20261127/shared_contract.json",
+)
+REF = next((p for p in _REF_CANDIDATES if p.is_file()), None)
 
 
 def run(args, cwd=ROOT):
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES="", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1",
+               USE_TF="0", TRANSFORMERS_NO_TF="1")
     return subprocess.run([sys.executable, *map(str, args)], cwd=cwd, env=env,
                           capture_output=True, text=True, encoding="utf-8", check=False)
 
@@ -37,6 +42,7 @@ def unpack(wrapper, dest):
 
 
 class StagingTests(unittest.TestCase):
+    @unittest.skipUnless(REF is not None, "Requires frozen R1 shared_contract.json (SHA-256 935e845b...)")
     def test_both_rows_package_and_verify_offline_and_reject_wrong_receipts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

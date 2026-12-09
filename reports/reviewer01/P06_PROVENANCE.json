@@ -1,0 +1,58 @@
+{
+  "campaign": "p02-rerun-20261127",
+  "contract_sha256": "a280f2a2222d2df3701475ce9d2e7b56bed84b9c15087faa18a297e45e7822c3",
+  "canonical_packet_sha256": "0970de9c3b62324b7fc8dc31c282d436679fbc7a461bec2591a8daafa3bdbc09",
+  "source_test_sha256": "0f5fab6cbb2d02545d074dbd01bb6e3f24b2007ea9f3192305a029b5e17f654a",
+  "input_sha256": {
+    "results/p02_discrepancy_audit_20261202/canonical/prepared/contract.json": "3971ce4f5eacfb7ee0fa8283981466e2a12bc5e7df4dbcafbaf83a4274c49b31",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/summary.json": "b06b1372d12ae70d4c35b2d55bb0165204cef1898dbf946925c52b9b6e18ffb8",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/paired_C1_C0.json": "3c147976e7ea926255156aff47d25cc745907ba1f7dc52f0c297262303665351",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/bootstrap_macro_f1_deltas.npy": "07780b3231b75386478b9046a2196683be45d4a0e91b707f8a2465229a9f63cb",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C0_ensemble/test_sample_ids.npy": "e91c5d2c563dc608da1aa121c9f5e40f8ab84df09030a57d85fd9969e5519083",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C0_ensemble/targets_test.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/row_masks.csv": "0dfbe937ffb3c991ca84e51bda9c81fef091a9c211e287c74acebb6ee3b53713",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C0_ensemble/probs_test.npy": "5abb9366915f3c945cd4548c5f9a3d33112ecb1cb01d2e112068c5bde38341f3",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C0_ensemble/thresholds.npy": "44fce0adc60d4f73c232c43492b6a9faf9ee80a1c7bf08ed878170af7e60d872",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C0_ensemble/test_sample_ids.npy": "e91c5d2c563dc608da1aa121c9f5e40f8ab84df09030a57d85fd9969e5519083",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C0_ensemble/targets_test.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C0_ensemble/probs_test.npy": "0f1a73b721d5c903c5d88291b3c8880a3c4fdf8f3d39138a4872dda021d8c459",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C0_ensemble/thresholds.npy": "8c380c92cff19892094fa269c6eb31525e81415f00f62bcfecf8a4ea243d73fe",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C1_ensemble/test_sample_ids.npy": "e91c5d2c563dc608da1aa121c9f5e40f8ab84df09030a57d85fd9969e5519083",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C1_ensemble/targets_test.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C1_ensemble/probs_test.npy": "0bfc086d5c47e907d5093bcd1eaf11394b40bff9cae48cb1c2c8725b4efb46e5",
+    "results/p02_discrepancy_audit_20261202/canonical/evaluation/C1_ensemble/thresholds.npy": "dd95e228b496ac0d76c978b9235b38e6fb1ef0f00b96fc87ef7494039686b928",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C1_ensemble/test_sample_ids.npy": "e91c5d2c563dc608da1aa121c9f5e40f8ab84df09030a57d85fd9969e5519083",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C1_ensemble/targets_test.npy": "fad3bbbb70b04230e6e9817978929a549cfc46c2da335329ecfb410c064376b2",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C1_ensemble/probs_test.npy": "200b6d35f97eed76c585e8ee317b2f022490b2b9a091396be578179f46678c4f",
+    "vietnamese-emoji/vietnamese-emoji-emotion-recognition/artifacts/reviewer01/p03_p04_20261127/handoff/C1_ensemble/thresholds.npy": "26c5c0371024b307c343932f11a10c988107280c377062ed362a957d52a8fc06"
+  },
+  "previous_packet_sha256": "d8d9fb19eaef041a2fe3005565cb7a17e8807ef012b9fb24fec41fffe1a0e09b",
+  "previous_predictions_matching_20261126": 48,
+  "previous_predictions_differing_from_canonical": 6,
+  "previous_cases_with_differing_prediction": 5,
+  "previous_cases_still_eligible": 23,
+  "roster_overlap": 23,
+  "canonical_cases": 24,
+  "canonical_cases_by_stratum": {
+    "emoji_present": 12,
+    "emoji_absent": 12
+  },
+  "canonical_eligible_by_stratum": {
+    "emoji_present": 395,
+    "emoji_absent": 1191
+  },
+  "canonical_predictions_verified": 48,
+  "canonical_independent_ratings_received": 0,
+  "canonical_agreement": null,
+  "historical_draft_agreement": {
+    "judgments": 48,
+    "exact_primary_code": 39,
+    "kappa": 0.7330037082818294,
+    "both_letters_match_cases": 19,
+    "independence_confirmed": false,
+    "locked_sha256": {
+      "P06_AB_24_cases_AI_assisted_draft_GiaHan.xlsx": "9d3b08d01393251e5eb34549b5b953062e84bca17db92dbb1e1f0d9f17b7badf",
+      "P06_AB_24_cases_coder_02_AI_assisted.xlsx": "26a36042d8a2830f17c1a4d9e1b2e20d5bd162ea449a2fdf74bf787a1d1aacfe"
+    }
+  }
+}

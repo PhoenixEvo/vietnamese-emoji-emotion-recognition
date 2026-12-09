@@ -1,0 +1,20 @@
+{
+  "experiment": "C0",
+  "seed": 1,
+  "model_cls": "BaselineModel",
+  "model_kwargs": {
+    "model_name": "/kaggle/working/p02/model",
+    "num_labels": 28,
+    "dropout": 0.2
+  },
+  "max_length": 160,
+  "batch_size": 32,
+  "epochs": 12,
+  "best_epoch": 8,
+  "lr": 5e-05,
+  "weight_decay": 0.01,
+  "warmup_epochs": 1.0,
+  "patience": 3,
+  "grad_clip": 1.0,
+  "use_emoji_vectors": false
+}
