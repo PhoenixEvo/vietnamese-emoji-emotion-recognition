@@ -1,181 +1,250 @@
-# ViGoEmotions Multi-Label Classification (Phase 1 & Phase 2)
+# EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text
 
-Reproduce and extend the **ViSoBERT multi-label baseline** and **Emoji-Aware Fusion** models from
-[ViGoEmotions (EACL 2026)](https://aclanthology.org/2026.eacl-long.129.pdf)
-on the local CSV split at `data/vigoemotions/`, training on a Modal A100 GPU or Kaggle.
+Official code, configurations, dataset splits, and machine-readable verification artifacts for the paper:
 
-This project implements:
-- **Phase 1**: Baseline ViSoBERT with Asymmetric Loss (ASL).
-- **Phase 2**: Emoji2Vec dual-encoder fusion, R-Drop regularization, TACO contrastive losses, and per-class decision threshold optimization.
-
-**Reproduction target** (Scenario 1 = keep raw emoji, paper Table):
-- Baseline Macro F1 ≈ **61.50%**
-- Baseline Weighted F1 ≈ **63.26%**
-- C3 / C3_extended Macro F1 (with optimized thresholds) ≈ **61.25%+**
-
-Protocol details:
-- Decision threshold is fixed at `0.5`.
-- The provided `train.csv`, `val.csv`, and `test.csv` files are used directly.
-- Scenario 1 keeps raw emoji and applies rule-based normalization resources from `docs/`.
-- ViSoBERT uses its own tokenizer directly; PyVi tokenization is disabled.
+> **EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text**
+>
+> Nhat-Phat Nguyen<sup>1</sup>, Tran-Tan-Phat Bui<sup>1</sup>, Gia-Han Huynh<sup>1</sup>, Van-Quy Hoang<sup>2,*</sup>, and Danh-Huong Bui<sup>3</sup>
+>
+> <sup>1</sup> Ho Chi Minh City University of Technology and Engineering, Ho Chi Minh City, Vietnam (`{23110053,23110052,23110019}@student.hcmute.edu.vn`)  
+> <sup>2</sup> Faculty of Information Technology, Ho Chi Minh City University of Industry and Trade, Ho Chi Minh City, Vietnam (`quyhv@huit.edu.vn`, *Corresponding author)  
+> <sup>3</sup> Ho Chi Minh City University of Technology, Ho Chi Minh City, Vietnam (`bd.huong@hutech.edu.vn`)
 
 ---
 
-## Project layout
+## Overview
 
-```
-NLP/
-├── modal_app.py                 # Modal app: image, volumes, A100 train function, local CLI
-├── requirements.txt
+Fine-grained multi-label emotion recognition on Vietnamese social-media text involves informal orthography, frequent emoji usage, and a long-tailed 28-label output space. When text normalization already converts emoji into textual descriptions, it remains an open empirical question whether an explicit external emoji representation provides additional predictive value.
+
+**EmoViS** pairs a ViSoBERT encoder (`uitnlp/visobert`) over normalized Vietnamese text with a fixed 300-dimensional Emoji2Vec branch extracted from raw Unicode emoji prior to normalization. This repository implements a controlled four-configuration study on **ViGoEmotions** (20,664 comments; 28 labels: 27 emotions + neutral) crossing the explicit emoji branch (**Off** vs. **On**) with two multi-label training objectives (**Weighted BCE** and **ASL + Class-Balanced Reweighting**), using identical data splits, text preprocessing, three random seeds (`{42, 1, 7}`), validation-only threshold tuning, and paired comment-level statistical evaluation.
+
+### Key Findings
+
+- **Overall performance:** Three-seed probability ensembles reach **0.6248--0.6281 Macro-F1** on the 2,067-comment test set (compared to the published single-model ViSoBERT baseline of 0.6150).
+- **Controlled branch effect:** Turning on the fixed Emoji2Vec branch shifts ensemble Macro-F1 from **0.6281 to 0.6264** under Weighted BCE and from **0.6248 to 0.6271** under ASL+CB. All four paired 95% bootstrap confidence intervals (Macro-F1 and macro mAP across both objectives) span zero, with no statistically significant difference after Holm--Bonferroni correction.
+- **Emoji vocabulary coverage:** While 536 of 2,067 test comments (25.93%) contain Unicode emoji sequences and 529 (25.59%) trigger the single-codepoint extractor, only **424 comments (20.51%)** contain at least one in-vocabulary Emoji2Vec symbol (`700/960 = 72.92%` extracted occurrences), constraining the effective reach of the fixed lookup branch.
+
+---
+
+## Main Results
+
+All values below are generated directly from the verified canonical evidence in [`reports/final_integration/canonical_manuscript_metrics.json`](reports/final_integration/canonical_manuscript_metrics.json).
+
+### Test Performance on ViGoEmotions (`n = 2,067`)
+
+| Model / Configuration | Objective | Emoji Branch | Single / 3-Seed MF1-opt | Ensemble MF1-opt | Ensemble MF1-0.5 | Ensemble Micro-F1 | Ensemble mAP | Config File |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| XLM-R Base (published) | -- | -- | 0.5621 | -- | -- | -- | -- | -- |
+| PhoBERT-base-v2 (published) | -- | -- | 0.5633 | -- | -- | -- | -- | -- |
+| CafeBERT (published) | -- | -- | 0.6117 | -- | -- | -- | -- | -- |
+| ViSoBERT (published best) | -- | -- | 0.6150 | -- | -- | -- | -- | -- |
+| **WBCE-Off** (`C0`) | Weighted BCE | Off | **0.6203 +/- 0.0032** | **0.6281** | **0.6286** | 0.6394 | 0.6690 | `configs/canonical/c0_text_wbce.yaml` |
+| **WBCE-On** (`C1`) | Weighted BCE | On | 0.6194 +/- 0.0034 | 0.6264 | 0.6240 | **0.6402** | 0.6726 | `configs/canonical/c1_emoji2vec_wbce.yaml` |
+| **ASL+CB-Off** (`F7`) | ASL+CB | Off | 0.6064 +/- 0.0047 | 0.6248 | 0.6175 | 0.6402 | **0.6727** | `configs/canonical/f7_r3_matched.yaml` |
+| **ASL+CB-On** (`F8`) | ASL+CB | On | 0.6166 +/- 0.0059 | 0.6271 | 0.6168 | 0.6372 | 0.6668 | `configs/canonical/f8_r3_matched.yaml` |
+
+*Published baselines are single-model Macro-F1 scores from the ViGoEmotions benchmark paper (EACL 2026) under its emoji-preserving setup. Matched configurations report 3-seed mean +/- sample standard deviation (`n - 1` denominator) over seeds `{42, 1, 7}` and 3-seed probability-averaged ensembles with validation-only per-class threshold tuning.*
+
+### Paired Statistical Contrasts (Full Test Set, 10,000 Bootstrap Resamples)
+
+| Contrast | Metric | Difference (On - Off) | 95% Bootstrap CI | Raw *p* | Holm-Adjusted *p* |
+|---|---|---:|---|---:|---:|
+| WBCE-On - WBCE-Off (`C1 - C0`) | Macro-F1 (tuned) | -0.00163 | [-0.00940, +0.00614] | 0.6823 | 1.0000 |
+| WBCE-On - WBCE-Off (`C1 - C0`) | Macro mAP | +0.00362 | [-0.00146, +0.00856] | 0.1560 | 0.4680 |
+| ASL+CB-On - ASL+CB-Off (`F8 - F7`) | Macro-F1 (tuned) | +0.00228 | [-0.00652, +0.01128] | 0.6223 | 1.0000 |
+| ASL+CB-On - ASL+CB-Off (`F8 - F7`) | Macro mAP | -0.00587 | [-0.01172, +0.00019] | 0.0528 | 0.2112 |
+
+*Paired test-row bootstrap uses `numpy.random.default_rng(42)` with two-sided centered p-values and 4-hypothesis Holm--Bonferroni family-wise error control.*
+
+### Exploratory Unicode-Emoji Subgroup Contrasts
+
+Using full-validation-fitted ensemble thresholds without subset re-tuning (`n = 536` Unicode-emoji-present vs. `n = 1,531` emoji-absent test comments):
+
+| Subgroup (`n`) | Contrast | Branch Off | Branch On | Difference | Raw *p* | 95% CI |
+|---|---|---:|---:|---:|---:|---|
+| Emoji-present (536) | WBCE-On - WBCE-Off | 0.6135 | 0.6246 | +0.01116 | 0.2888 | [-0.00997, +0.03172] |
+| Emoji-absent (1,531) | WBCE-On - WBCE-Off | 0.6229 | 0.6194 | -0.00347 | 0.4451 | [-0.01251, +0.00547] |
+| Emoji-present (536) | ASL+CB-On - ASL+CB-Off | 0.6060 | 0.6116 | +0.00560 | 0.5301 | [-0.01182, +0.02248] |
+| Emoji-absent (1,531) | ASL+CB-On - ASL+CB-Off | 0.6207 | 0.6221 | +0.00141 | 0.7977 | [-0.00954, +0.01261] |
+
+---
+
+## Repository Structure
+
+```text
+vietnamese-emoji-emotion-recognition/
 ├── configs/
-│   └── visobert_baseline.yaml   # all hyperparameters
-├── src/
-│   ├── config.py                # YAML -> TrainConfig dataclass
-│   ├── data.py                  # CSV parse, 28-class multi-hot, pos_weight, DataLoaders
-│   ├── model.py                 # ViSoBertMultiLabel (backbone + dropout + linear head)
-│   ├── losses.py                # BCEWithLogitsLoss + pos_weight
-│   ├── metrics.py               # macro/weighted/micro F1, per-class F1, Hamming
-│   ├── train.py                 # training loop: bf16 AMP, eval/epoch, best-ckpt, TB + W&B
-│   └── utils.py                 # seeding, label maps
-├── scripts/
-│   ├── upload_data.py           # push data/vigoemotions/ to Modal volume `vigoemotions-data`
-│   └── download_ckpt.py         # pull tb logs + best.pt + metrics.json back locally
+│   └── canonical/                  # Canonical YAML configs for all matched and supplementary runs
 ├── data/
-│   └── vigoemotions/            # train.csv / val.csv / test.csv (already downloaded)
-└── nlp.py                       # original starter (unused by training)
+│   ├── vigoemotions/               # Fixed 80/10/10 splits (train.csv: 16,531; val.csv: 2,066; test.csv: 2,067)
+│   └── emoji2vec.bin               # Pretrained 300-dim Emoji2Vec binary embeddings
+├── docs/
+│   ├── emojis.json                 # Emoji-to-text mapping used by the normalization pipeline
+│   ├── label_dict.json             # 28-label ViGoEmotions index-to-name mapping
+│   ├── patterns.json               # Regex normalization patterns
+│   └── teencode4.txt               # Vietnamese teencode normalization lexicon
+├── src/                            # Core models, losses (WBCE, ASL+CB, etc.), preprocessing, and training utilities
+├── scripts/
+│   ├── emovis_cli.py               # Unified CLI for data validation, metrics, ensembling, stats, and WBCE training
+│   ├── r3_train.py                 # Matched ASL+CB single-seed training script
+│   ├── r3_four_cell.py             # Four-cell ensemble & paired bootstrap evaluation pipeline
+│   └── render_manuscript_tables.py # Deterministic generator for canonical JSON metrics and LaTeX tables
+├── reports/
+│   ├── final_integration/          # Canonical single-source-of-truth metrics JSON and test logs
+│   ├── repository_audit/           # Artifact registry and CLI verification logs
+│   ├── reviewer01/                 # Matched WBCE per-seed configs, checkpoint manifest, and SHA-256 checksums
+│   └── reviewer03/evidence/        # Matched four-cell evaluation CSV/JSON outputs and run provenance
+├── artifacts/                      # Verified supplementary predictions and archived exploratory studies
+├── tests/                          # Reproducibility, preprocessing, loss, and evaluation unit tests
+└── requirements.txt                # Python dependencies
 ```
+
+### Configuration Identifier Mapping
+
+Internal run identifiers used in configs and JSON manifests map to the manuscript names as follows:
+
+| Manuscript Name | Manifest ID | Canonical Config | Objective | Emoji Branch |
+|---|---|---|---|---|
+| `WBCE-Off` | `C0` | `configs/canonical/c0_text_wbce.yaml` | Weighted BCE | Off |
+| `WBCE-On` | `C1` | `configs/canonical/c1_emoji2vec_wbce.yaml` | Weighted BCE | On |
+| `ASL+CB-Off` | `F7` | `configs/canonical/f7_r3_matched.yaml` | ASL + CB (`gamma_pos=0, gamma_neg=4, clip=0.05, beta=0.999`) | Off |
+| `ASL+CB-On` | `F8` | `configs/canonical/f8_r3_matched.yaml` | ASL + CB (`gamma_pos=0, gamma_neg=4, clip=0.05, beta=0.999`) | On |
 
 ---
 
-## Prerequisites
+## Installation
 
-- Modal CLI installed and authenticated (`modal token set` already done).
-- Python 3.10+ locally for running the upload / download helper scripts.
-- Local `data/vigoemotions/` containing `train.csv`, `val.csv`, `test.csv`, `README.md`.
-
-Install local Python deps (only the Modal SDK is strictly needed for the helper
-scripts; the training image installs everything else inside Modal):
+Python 3.10+ and PyTorch >= 2.2.0 are recommended. Exact emoji extraction behavior requires `emoji==2.15.0`.
 
 ```bash
+git clone https://github.com/PhoenixEvo/vietnamese-emoji-emotion-recognition.git
+cd vietnamese-emoji-emotion-recognition
 pip install -r requirements.txt
 ```
 
----
-
-## End-to-end workflow
-
-### 1. Upload the dataset to a Modal Volume (one time)
-
-```bash
-python scripts/upload_data.py
-```
-
-This creates the `vigoemotions-data` volume (if it doesn't exist) and pushes
-your local `data/vigoemotions/{train,val,test}.csv` to it. Inside the training
-container these are visible at `/data/{train,val,test}.csv`.
-
-Re-run with `--force` if you ever change the local CSVs.
-
-### 2. Launch a training run on an A100
-
-```bash
-modal run modal_app.py::train \
-  --config-path configs/visobert_baseline.yaml \
-  --run-name visobert-baseline-v1
-```
-
-What happens:
-
-- Modal builds the image (PyTorch + transformers + tensorboard + wandb + ...).
-- An A100 container starts.
-- ViSoBERT (`uitnlp/visobert`) weights download into the persistent `hf-cache`
-  Volume, so subsequent runs don't re-download.
-- Training runs for 10 epochs, ~30–60 min on A100.
-- Best checkpoint (by val Macro F1), TensorBoard event files, and `metrics.json`
-  are written to the `vigoemotions-runs` Volume under `/runs/<run-name>/`.
-
-### 3. Optional: enable W&B logging
-
-```bash
-export WANDB_API_KEY=...           # your Weights & Biases key
-export WANDB_PROJECT=vigoemotions  # optional, defaults to "vigoemotions"
-modal run modal_app.py::train \
-  --config-path configs/visobert_baseline.yaml \
-  --run-name visobert-baseline-v1-wandb \
-  --use-wandb
-```
-
-The local `WANDB_API_KEY` is forwarded to the container via a Modal secret.
-TensorBoard logging is always on regardless of W&B; the two are independent.
-
-### 4. List runs in the volume
-
-```bash
-modal run modal_app.py::runs
-```
-
-### 5. Pull artifacts back locally
-
-```bash
-python scripts/download_ckpt.py --run-name visobert-baseline-v1
-# or just the TB logs + metrics:
-python scripts/download_ckpt.py --run-name visobert-baseline-v1 --tb-only
-```
-
-Files land in `artifacts/<run-name>/`:
-
-```
-artifacts/visobert-baseline-v1/
-├── best.pt          # state dict + config + val metrics at best epoch
-├── config.json      # frozen training config
-├── metrics.json     # full history + final test metrics (macro/weighted/micro F1, Hamming, per-class)
-└── tb/              # TensorBoard event files
-```
-
-View TensorBoard:
-
-```bash
-tensorboard --logdir artifacts/visobert-baseline-v1/tb
-```
+To reproduce exact ViSoBERT tokenization and model loading behavior, pin `transformers==4.52.4`.
 
 ---
 
-## What's logged
+## Reproducing Verification, Evaluation, and Training
 
-Every step (`log_every` controls cadence):
-- `train/loss`, `train/lr`
+### 1. Validate Data Splits, Checksums, and Emoji2Vec Coverage
 
-Every epoch (val + train summary):
-- `train/epoch_loss`
-- `val/loss`, `val/macro_f1`, `val/weighted_f1`, `val/micro_f1`, `val/hamming`
+```bash
+python scripts/emovis_cli.py validate-data \
+  --data-dir data/vigoemotions \
+  --docs-dir docs \
+  --emoji2vec-path data/emoji2vec.bin \
+  --output-dir outputs/cli_validate_data \
+  --overwrite
+```
 
-After training (loaded best checkpoint, eval on test):
-- `test/loss`, `test/macro_f1`, `test/weighted_f1`, `test/micro_f1`, `test/hamming`
-- `test/per_class_f1/{idx}_{emotion_name}` for all 28 labels
+### 2. Run the Automated Verification Suite
 
-Same scalars are logged to W&B if enabled.
+```bash
+USE_TF=0 TRANSFORMERS_NO_TF=1 python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:USE_TF='0'; $env:TRANSFORMERS_NO_TF='1'
+python -u -m unittest discover -s tests -p "test_*.py" -v
+```
+
+*(Note: 1 staging test that checks a local off-repo Kaggle contract archive is skipped automatically when that archive is not present.)*
+
+### 3. Compute Metrics, Build Ensembles, and Run Paired Bootstrap Tests
+
+Given saved validation and test probability arrays (`val_probs.npy`, `test_probs.npy`) and targets:
+
+```bash
+# Fit validation-only per-class thresholds and compute test/subgroup metrics
+python scripts/emovis_cli.py compute-metrics \
+  --val-probs path/to/val_probs.npy \
+  --val-targets path/to/val_targets.npy \
+  --test-probs path/to/test_probs.npy \
+  --test-targets path/to/test_targets.npy \
+  --data-dir data/vigoemotions \
+  --output-dir outputs/eval_run \
+  --overwrite
+
+# Construct a 3-seed probability ensemble
+python scripts/emovis_cli.py build-ensemble \
+  --seed-dirs path/to/seed_42 path/to/seed_1 path/to/seed_7 \
+  --data-dir data/vigoemotions \
+  --output-dir outputs/ensemble_run \
+  --overwrite
+
+# Paired comment-level bootstrap (10,000 draws, seed 42) and McNemar tests
+python scripts/emovis_cli.py paired-stats \
+  --baseline-dir outputs/ensemble_off \
+  --treatment-dir outputs/ensemble_on \
+  --data-dir data/vigoemotions \
+  --iterations 10000 \
+  --seed 42 \
+  --output-dir outputs/paired_stats \
+  --overwrite
+```
+
+### 4. Train Matched Models (GPU Recommended)
+
+For Weighted BCE configurations (`WBCE-Off` / `WBCE-On`, seeds `42`, `1`, `7`):
+
+```bash
+python scripts/emovis_cli.py train \
+  --config configs/canonical/c1_emoji2vec_wbce.yaml \
+  --seed 42 \
+  --data-dir data/vigoemotions \
+  --docs-dir docs \
+  --emoji2vec-path data/emoji2vec.bin \
+  --output-dir outputs/wbce_on_s42
+```
+
+Add `--dry-run` to validate configuration, splits, and dependencies without starting GPU training.
+
+For ASL+CB matched configurations (`ASL+CB-Off` / `ASL+CB-On`), use `scripts/r3_train.py` with `configs/canonical/f7_r3_matched.yaml` or `configs/canonical/f8_r3_matched.yaml` (`python scripts/r3_train.py --help` for full arguments).
+
+### 5. Regenerate Canonical Metrics and LaTeX Tables
+
+```bash
+python scripts/render_manuscript_tables.py \
+  --ssot-path reports/final_integration/canonical_manuscript_metrics.json \
+  --tables-dir outputs/generated_tables
+```
 
 ---
 
-## Configuration
+## Data and Checkpoint Availability
 
-All hyperparameters live in [configs/visobert_baseline.yaml](configs/visobert_baseline.yaml).
-Key knobs:
+- **Dataset splits (`data/vigoemotions/`):** Fixed 80/10/10 train/validation/test splits (`16,531` / `2,066` / `2,067` comments) derived from ViGoEmotions are included for direct reproducibility.
+- **Emoji2Vec embeddings (`data/emoji2vec.bin`):** Included directly in the repository (originally released by Eisner et al., SocialNLP 2016).
+- **Pretrained backbone:** `uitnlp/visobert` is downloaded automatically via Hugging Face Transformers.
+- **Model checkpoints:** Multi-gigabyte `.pt` weight checkpoints are archived outside Git due to repository size limits; their SHA-256 digests and provenance metadata are recorded in [`reports/reviewer01/CHECKPOINTS.csv`](reports/reviewer01/CHECKPOINTS.csv) and [`reports/reviewer03/evidence/run_provenance.json`](reports/reviewer03/evidence/run_provenance.json).
 
-| Field             | Default          | Notes                                                |
-|-------------------|------------------|------------------------------------------------------|
-| `model_name`      | `uitnlp/visobert`| Any HF encoder works (CafeBERT/PhoBERT later).       |
-| `num_labels`      | `28`             | 27 emotions + neutral, per the dataset README.       |
-| `max_length`      | `200`            | Matches the baseline notebook setting.               |
-| `batch_size`      | `32`             | Fits comfortably in 40GB A100.                       |
-| `epochs`          | `12`             | Paper baseline trains until convergence.             |
-| `learning_rate`   | `5.0e-5`         | Standard BERT fine-tune LR.                          |
-| `use_pos_weight`  | `true`           | Per-class `pos_weight` for BCE — handles imbalance.  |
-| `threshold`       | `0.5`            | Fixed decision threshold for validation and test metrics.  |
-  uses `dim`. The model file already handles both, but if you swap to a more
-  exotic backbone, add another fallback.
-- **`OSError: ... uitnlp/visobert ... gated`**: ViSoBERT is public; if HF rate-
-  limits you, retry — the `hf-cache` volume preserves successful downloads.
-- **Out-of-memory**: bump down `batch_size` to 16 or set `grad_accum: 2`. On
-  A100-40GB this should not happen at the defaults.
-- **`modal: command not found`**: `pip install modal` and re-run `modal token set`.
+---
+
+## Acknowledgments
+
+This work builds on the following open research resources:
+
+- **ViGoEmotions:** Tran Quang Hung, Pham Tien Nam, Son T. Luu, and Kiet Van Nguyen, *ViGoEmotions: A Benchmark Dataset for Fine-Grained Emotion Detection on Vietnamese Texts* (EACL 2026).
+- **ViSoBERT:** Nguyen et al., *ViSoBERT: A Pre-Trained Language Model for Vietnamese Social Media Text Processing* (EMNLP 2023).
+- **Emoji2Vec:** Eisner et al., *emoji2vec: Learning Emoji Representations from their Description* (SocialNLP 2016).
+
+---
+
+## Citation
+
+If you use this codebase or experimental protocol in your research, please cite:
+
+```bibtex
+@inproceedings{nguyen2027emovis,
+  title     = {EmoViS: Emoji-Augmented ViSoBERT for Fine-Grained Multi-Label Emotion Recognition in Vietnamese Social Media Text},
+  author    = {Nguyen, Nhat-Phat and Bui, Tran-Tan-Phat and Huynh, Gia-Han and Hoang, Van-Quy and Bui, Danh-Huong},
+  booktitle = {International Conference on Autonomous Machine Intelligence (AMI)},
+  series    = {Communications in Computer and Information Science (CCIS)},
+  publisher = {Springer},
+  year      = {2027}
+}
+```
