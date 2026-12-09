@@ -412,7 +412,7 @@
       "val_mf1_opt": 0.6350105624777879
     },
     {
-      "display_name": "ASL (4A-A2 seed 42)",
+      "display_name": "ASL (reference, seed 42)",
       "loss_key": "ASL_Reference",
       "test_mf1_0_5": 0.5871852074293884,
       "test_mf1_opt": 0.6164554661045095,
